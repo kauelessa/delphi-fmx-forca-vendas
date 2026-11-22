@@ -1,0 +1,125 @@
+<style>
+  .scr { font-family: "Segoe UI", sans-serif; font-size: 12px; color: #1f2937; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; background: #fff; }
+  .scr * { box-sizing: border-box; }
+  .tb { height: 26px; background: #f3f4f6; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 10px; font-size: 11px; color: #6b7280; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .grid { width: 100%; border-collapse: collapse; }
+  .grid th { text-align: left; font-weight: 600; font-size: 11px; color: #6b7280; padding: 7px 8px; }
+  .grid td { padding: 7px 8px; border-top: 1px solid #f1f5f9; }
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 999px; }
+  /* A */
+  .a .side { width: 120px; background: #f8fafc; border-right: 1px solid #e5e7eb; padding: 10px 8px; }
+  .a .side div { padding: 6px 8px; border-radius: 6px; margin-bottom: 2px; color: #475569; }
+  .a .side .on { background: #e0ecff; color: #1d4ed8; font-weight: 600; }
+  .a .main { flex: 1; padding: 14px; }
+  .a input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; font-size: 12px; width: 180px; }
+  .a .btn { border-radius: 6px; padding: 6px 12px; border: 1px solid transparent; font-size: 12px; }
+  .a .pri { background: #3b82f6; color: #fff; }
+  .a .sec { background: #fff; border-color: #cbd5e1; color: #334155; }
+  .a .grid th { background: #f8fafc; }
+  /* B */
+  .b { background: #f4f6f9; }
+  .b .top { background: #fff; border-bottom: 1px solid #e8ebf0; padding: 9px 14px; display: flex; gap: 16px; align-items: center; }
+  .b .top .lg { font-weight: 700; color: #4f46e5; }
+  .b .top span { color: #64748b; }
+  .b .top .on { color: #4f46e5; font-weight: 600; }
+  .b .card { background: #fff; border-radius: 12px; margin: 14px; padding: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+  .b input { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 10px; padding: 7px 11px; font-size: 12px; width: 180px; }
+  .b .btn { border-radius: 10px; padding: 7px 14px; border: 0; font-size: 12px; font-weight: 600; }
+  .b .pri { background: #e0e7ff; color: #4338ca; }
+  .b .ok { background: #dcfce7; color: #15803d; }
+  .b .no { background: #fee2e2; color: #b91c1c; }
+  /* C */
+  .c .side { width: 132px; background: #0f766e; padding: 12px 8px; color: #ccfbf1; }
+  .c .side .lg { color: #fff; font-weight: 700; padding: 0 8px 10px; }
+  .c .side div { padding: 6px 8px; border-radius: 999px; margin-bottom: 2px; }
+  .c .side .on { background: #fff; color: #0f766e; font-weight: 600; }
+  .c .main { flex: 1; padding: 14px; background: #fff; }
+  .c input { border: 1px solid #d1d5db; border-radius: 999px; padding: 6px 13px; font-size: 12px; width: 180px; }
+  .c .btn { border-radius: 999px; padding: 6px 15px; border: 0; font-size: 12px; font-weight: 600; }
+  .c .pri { background: #ccfbf1; color: #0f766e; }
+  .c .sec { background: #f1f5f9; color: #334155; }
+</style>
+
+<h2>Qual estilo combina com o sistema?</h2>
+<p class="subtitle">A mesma tela (lista de clientes) em três estilos claros. As três dá para fazer no DevExpress, com skin clara arredondada e paleta ajustada. Clique na que preferir; pode também misturar ("o menu da A com os botões da B").</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="scr a">
+        <div class="tb">Clientes — Sistema de Vendas</div>
+        <div class="row" style="align-items:stretch; gap:0; min-height:250px">
+          <div class="side"><div>Pedidos</div><div class="on">Clientes</div><div>Produtos</div><div style="margin-top:40px">Sair</div></div>
+          <div class="main">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px">
+              <input placeholder="Buscar por nome ou CPF/CNPJ">
+              <div class="row"><button class="btn sec">Editar</button><button class="btn pri">+ Novo cliente</button></div>
+            </div>
+            <table class="grid">
+              <tr><th>Nome</th><th>CPF/CNPJ</th><th>E-mail</th></tr>
+              <tr><td>Maria Souza</td><td>529.982.247-25</td><td>maria@exemplo.com</td></tr>
+              <tr><td>João Lima</td><td>11.222.333/0001-81</td><td>joao@exemplo.com</td></tr>
+              <tr><td>Ana Prado</td><td>390.533.447-05</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · Clean corporativo</h3>
+      <p>Branco com menu lateral cinza-claro, cantos levemente arredondados (6px), um botão azul de destaque e o resto discreto. É o mais próximo de um painel administrativo web e o mais fiel ao que a skin WXI já entrega.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="scr b">
+        <div class="tb">Clientes — Sistema de Vendas</div>
+        <div class="top"><span class="lg">Vendas</span><span>Pedidos</span><span class="on">Clientes</span><span>Produtos</span></div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px">
+            <input placeholder="Buscar por nome ou CPF/CNPJ">
+            <div class="row"><button class="btn no">Inativar</button><button class="btn ok">Editar</button><button class="btn pri">+ Novo</button></div>
+          </div>
+          <table class="grid">
+            <tr><th>Nome</th><th>CPF/CNPJ</th><th>Situação</th></tr>
+            <tr><td>Maria Souza</td><td>529.982.247-25</td><td><span class="tag" style="background:#dcfce7;color:#15803d">Ativo</span></td></tr>
+            <tr><td>João Lima</td><td>11.222.333/0001-81</td><td><span class="tag" style="background:#dcfce7;color:#15803d">Ativo</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · Cartões em tons pastel</h3>
+      <p>Fundo cinza bem claro com o conteúdo num cartão branco, cantos mais redondos (10–12px), menu em abas no topo e botões em cores leves por função (azul novo, verde editar, vermelho inativar). O mais "app web moderno".</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="scr c">
+        <div class="tb">Clientes — Sistema de Vendas</div>
+        <div class="row" style="align-items:stretch; gap:0; min-height:250px">
+          <div class="side"><div class="lg">Vendas</div><div>Pedidos</div><div class="on">Clientes</div><div>Produtos</div></div>
+          <div class="main">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px">
+              <input placeholder="Buscar por nome ou CPF/CNPJ">
+              <div class="row"><button class="btn sec">Editar</button><button class="btn pri">+ Novo cliente</button></div>
+            </div>
+            <table class="grid">
+              <tr><th>Nome</th><th>CPF/CNPJ</th><th>E-mail</th></tr>
+              <tr><td>Maria Souza</td><td>529.982.247-25</td><td>maria@exemplo.com</td></tr>
+              <tr><td>João Lima</td><td>11.222.333/0001-81</td><td>joao@exemplo.com</td></tr>
+              <tr><td>Ana Prado</td><td>390.533.447-05</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · Pílulas com menu colorido</h3>
+      <p>Conteúdo branco, menu lateral em uma cor de marca (aqui verde-petróleo), botões e campos totalmente arredondados ("pílula") em tons leves. Mais personalidade; exige mais ajuste de skin.</p>
+    </div>
+  </div>
+</div>

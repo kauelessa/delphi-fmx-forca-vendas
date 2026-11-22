@@ -1,0 +1,48 @@
+# Delphi: binários e intermediários
+*.exe
+*.dll
+*.bpl
+*.bpi
+*.dcp
+*.so
+*.apk
+*.aab
+*.drc
+*.map
+*.dres
+*.rsm
+*.tds
+*.dcu
+*.lib
+*.a
+*.o
+*.res
+!ForcaVendas.res
+!tests/ForcaVendasTests.res
+
+# IDE
+*.cfg
+*.hpp
+*.local
+*.identcache
+*.projdata
+*.tvsconfig
+*.dsk
+*.dsv
+__history/
+__recovery/
+*.~*
+*.stat
+Win32/
+Win64/
+Android/
+Android64/
+
+# Banco e dados gerados em execução
+*.db
+*.db-journal
+logs/
+dunitx-results.xml
+
+# Rascunhos de planejamento do Claude Code (superpowers)
+.superpowers/

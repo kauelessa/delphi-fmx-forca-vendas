@@ -1,0 +1,59 @@
+<style>
+.dev{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:170px;height:330px;border:2px solid #555;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fafafa;font-size:11px;color:#222;position:relative}
+.desk{width:300px;height:190px;border:2px solid #555;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:#fafafa;font-size:10px;color:#222}
+.bar{background:#1565c0;color:#fff;padding:6px 8px;font-weight:600;display:flex;justify-content:space-between}
+.body{flex:1;padding:6px;overflow:hidden}
+.card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px;margin-bottom:5px}
+.tabs{display:flex;border-top:1px solid #ccc;background:#fff}
+.tabs div{flex:1;text-align:center;padding:5px 0;font-size:9px}
+.tabs .on{color:#1565c0;font-weight:700}
+.drawer{position:absolute;top:0;left:0;bottom:0;width:115px;background:#263238;color:#eceff1;padding:8px;font-size:10px}
+.drawer div{padding:4px 0}
+.shade{position:absolute;top:0;left:115px;right:0;bottom:0;background:rgba(0,0,0,.35)}
+.side{width:85px;background:#263238;color:#eceff1;padding:6px;font-size:9px}
+.side div{padding:3px 0}
+.tile{display:inline-block;width:44%;margin:2%;height:52px;background:#e3f2fd;border-radius:8px;text-align:center;padding-top:14px;box-sizing:border-box;font-weight:600}
+.cap{font-size:11px;color:#777;margin-top:4px;text-align:center}
+</style>
+
+<h2>Navegação do app (Windows e Android)</h2>
+<p class="subtitle">Como o vendedor se move entre Início, Clientes, Produtos, Pedidos, Mapa, Relatórios e Sincronizar. Cada opção mostra o celular e a janela no Windows.</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Abas embaixo (TTabControl)</h3>
+      <p>4 abas fixas + "Mais". Rápido com o polegar no Android. No Windows as abas ficam embaixo da janela, o que parece app de celular esticado.</p>
+      <div class="dev">
+        <div><div class="phone"><div class="bar">Pedidos <span>⟳</span></div><div class="body"><div class="card">#31 Comercial Exemplo<br><b>R$ 1.948,90</b> · pendente envio</div><div class="card">#30 Mercado Bom Preço<br><b>R$ 320,00</b> · enviado</div></div><div class="tabs"><div>Início</div><div>Clientes</div><div class="on">Pedidos</div><div>Mapa</div><div>Mais</div></div></div><div class="cap">Android</div></div>
+        <div><div class="desk"><div class="bar">Força de Vendas — Pedidos</div><div class="body"><div class="card">#31 Comercial Exemplo · R$ 1.948,90</div><div class="card">#30 Mercado Bom Preço · R$ 320,00</div></div><div class="tabs"><div>Início</div><div>Clientes</div><div class="on">Pedidos</div><div>Mapa</div><div>Mais</div></div></div><div class="cap">Windows</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Menu lateral adaptável (TMultiView) — recomendado</h3>
+      <p>No Android é a gaveta que abre pelo ☰; no Windows o mesmo componente vira um painel fixo à esquerda. Um único form, layout que se adapta à plataforma — mostra domínio de FMX responsivo.</p>
+      <div class="dev">
+        <div><div class="phone"><div class="bar">☰ Pedidos <span>⟳</span></div><div class="body"><div class="card">#31 Comercial Exemplo</div><div class="card">#30 Mercado Bom Preço</div></div><div class="shade"></div><div class="drawer"><b>Ana Vendedora</b><div>🏠 Início</div><div>👥 Clientes</div><div>📦 Produtos</div><div>🧾 Pedidos</div><div>🗺️ Mapa</div><div>📄 Relatórios</div><div>⟳ Sincronizar</div><div>⚙️ Config.</div></div></div><div class="cap">Android (gaveta aberta)</div></div>
+        <div><div class="desk" style="flex-direction:row"><div class="side"><b>Ana Vendedora</b><div>🏠 Início</div><div>👥 Clientes</div><div>📦 Produtos</div><div style="color:#90caf9">🧾 Pedidos</div><div>🗺️ Mapa</div><div>📄 Relatórios</div><div>⟳ Sincronizar</div></div><div style="flex:1;display:flex;flex-direction:column"><div class="bar">Pedidos</div><div class="body"><div class="card">#31 Comercial Exemplo · R$ 1.948,90 · pendente</div><div class="card">#30 Mercado Bom Preço · R$ 320,00 · NF-e 123</div></div></div></div><div class="cap">Windows (painel fixo)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Início com blocos (dashboard de atalhos)</h3>
+      <p>A tela inicial é uma grade de blocos grandes; cada um abre uma tela com botão voltar. Simples, mas trocar de área sempre passa pelo Início.</p>
+      <div class="dev">
+        <div><div class="phone"><div class="bar">Olá, Ana <span>⟳</span></div><div class="body"><div class="card">Hoje: 3 pedidos · R$ 2.590,90<br>2 aguardando envio</div><div class="tile">👥<br>Clientes</div><div class="tile">📦<br>Produtos</div><div class="tile">🧾<br>Pedidos</div><div class="tile">🗺️<br>Mapa</div><div class="tile">📄<br>Relatórios</div><div class="tile">⚙️<br>Config.</div></div></div><div class="cap">Android</div></div>
+        <div><div class="desk"><div class="bar">Força de Vendas</div><div class="body"><div class="tile" style="width:30%;height:40px;padding-top:6px">👥 Clientes</div><div class="tile" style="width:30%;height:40px;padding-top:6px">📦 Produtos</div><div class="tile" style="width:30%;height:40px;padding-top:6px">🧾 Pedidos</div><div class="tile" style="width:30%;height:40px;padding-top:6px">🗺️ Mapa</div><div class="tile" style="width:30%;height:40px;padding-top:6px">📄 Relatórios</div><div class="tile" style="width:30%;height:40px;padding-top:6px">⚙️ Config.</div></div></div><div class="cap">Windows</div></div>
+      </div>
+    </div>
+  </div>
+</div>

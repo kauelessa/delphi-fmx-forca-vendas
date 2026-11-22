@@ -1,0 +1,54 @@
+<style>
+.dev{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:170px;height:340px;border:2px solid #555;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fafafa;font-size:10.5px;color:#222;position:relative}
+.bar{background:#1565c0;color:#fff;padding:6px 8px;font-weight:600;display:flex;justify-content:space-between}
+.body{flex:1;padding:7px;overflow:hidden}
+.card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px;margin-bottom:5px}
+.in{border:1px solid #bbb;border-radius:5px;padding:4px;background:#fff;margin:3px 0 6px;color:#666}
+.btn{background:#1565c0;color:#fff;text-align:center;border-radius:6px;padding:6px;margin:5px 0;font-weight:600}
+.btn2{border:1px solid #1565c0;color:#1565c0;text-align:center;border-radius:6px;padding:5px;margin:5px 0}
+.lnk{color:#1565c0;text-align:center;font-size:10px;margin-top:4px}
+.sw{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+.tg{width:24px;height:12px;border-radius:6px;background:#1565c0}
+.logo{text-align:center;font-size:22px;margin:10px 0 2px}
+.cap{font-size:11px;color:#777;margin-top:4px;text-align:center;max-width:170px}
+.foot{border-top:1px solid #ccc;background:#fff;padding:6px;font-weight:700;display:flex;justify-content:space-between}
+.steps{display:flex;gap:3px;margin-bottom:6px}.steps div{flex:1;height:4px;background:#ccc;border-radius:2px}.steps .on{background:#1565c0}
+.muted{color:#888;font-size:9.5px}
+.map{height:55px;background:linear-gradient(135deg,#c8e6c9,#e3f2fd);border-radius:5px;text-align:center;padding-top:18px;box-sizing:border-box}
+</style>
+
+<h2>1. Login — proposta para confirmar</h2>
+<p class="subtitle">Primeiro acesso com usuário e senha (os mesmos da API). No Android, a chave "Entrar com biometria" faz o app guardar a sessão protegida pela digital; nos próximos acessos abre direto a biometria. No Windows só a senha.</p>
+<div class="dev">
+  <div><div class="phone"><div class="body"><div class="logo">🧾</div><div style="text-align:center;font-weight:700">Força de Vendas</div><div class="muted" style="text-align:center;margin-bottom:8px">delphi-horse-api</div>Usuário<div class="in">admin</div>Senha<div class="in">••••••••</div><div class="sw"><span>Entrar com biometria nas próximas vezes</span><div class="tg"></div></div><div class="btn">Entrar</div><div class="lnk">⚙️ Servidor: http://192.168.0.10:9000</div></div></div><div class="cap">Primeiro acesso</div></div>
+  <div><div class="phone"><div class="body"><div class="logo">🧾</div><div style="text-align:center;font-weight:700">Olá, Ana</div><div class="muted" style="text-align:center;margin-bottom:24px">último acesso hoje 08:12</div><div style="text-align:center;font-size:44px">☝️</div><div class="btn">Entrar com biometria</div><div class="lnk">Usar senha</div><div class="lnk">Trocar de usuário</div></div></div><div class="cap">Próximos acessos (Android)</div></div>
+  <div><div class="phone"><div class="body"><div class="logo">🧾</div><div style="text-align:center;font-weight:700">Sem conexão</div><div class="muted" style="text-align:center;margin:6px 0 10px">A API não respondeu. Você pode entrar com os dados do último acesso e trabalhar offline; os pedidos ficam guardados no aparelho.</div><div class="btn">Entrar offline</div><div class="btn2">Tentar de novo</div></div></div><div class="cap">Sem internet (vendedor na rua)</div></div>
+</div>
+
+<h2 style="margin-top:28px">2. Montar o pedido — qual fluxo?</h2>
+<p class="subtitle">O coração do app: escolher cliente, ler/achar produtos, conferir e gravar com a localização.</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Tela única com rolagem</h3>
+      <p>Cliente no topo, itens no meio, total e local no rodapé. Tudo visível; em celular pequeno fica comprido.</p>
+      <div class="dev"><div><div class="phone"><div class="bar">← Novo pedido <span>✓</span></div><div class="body"><div class="card"><b>Cliente</b><br>Comercial Exemplo Ltda ›</div><div class="card"><b>Itens</b> <span style="float:right">📷 ＋</span><br>2× Monitor 27" — 3.198,00<br>1× Teclado mecânico — 349,90</div><div class="card"><b>Local</b> 📍 -23,5505 / -46,6333 (±8 m)</div><div class="card"><b>Obs.</b> Entregar pela manhã</div></div><div class="foot"><span>Total</span><span>R$ 3.547,90</span></div></div><div class="cap">Android</div></div></div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Passo a passo: Cliente → Itens → Conferir (recomendado)</h3>
+      <p>Três etapas (TTabControl com transição). Cada tela faz uma coisa só e cabe no celular; no Windows as mesmas abas aparecem lado a lado no painel. A localização é capturada sozinha ao abrir o pedido e mostrada no mapinha da conferência.</p>
+      <div class="dev">
+        <div><div class="phone"><div class="bar">← Pedido · Cliente</div><div class="body"><div class="steps"><div class="on"></div><div></div><div></div></div><div class="in">🔍 nome ou CPF/CNPJ</div><div class="card"><b>Comercial Exemplo Ltda</b><br><span class="muted">12.345.678/0001-95 · 1,2 km</span></div><div class="card"><b>Mercado Bom Preço</b><br><span class="muted">98.765.432/0001-10 · 3,4 km</span></div><div class="lnk">＋ Novo cliente</div></div></div><div class="cap">1. Cliente (mais próximos primeiro)</div></div>
+        <div><div class="phone"><div class="bar">← Pedido · Itens</div><div class="body"><div class="steps"><div class="on"></div><div class="on"></div><div></div></div><div style="display:flex;gap:4px"><div class="in" style="flex:1">🔍 produto ou código</div><div class="btn" style="margin:3px 0;padding:4px 7px">📷</div></div><div class="card">Monitor 27"<br><span class="muted">R$ 1.599,00</span> <span style="float:right">－ 2 ＋</span></div><div class="card">Teclado mecânico<br><span class="muted">R$ 349,90</span> <span style="float:right">－ 1 ＋</span></div></div><div class="foot"><span>2 itens</span><span>R$ 3.547,90 ›</span></div></div><div class="cap">2. Itens (câmera no Android)</div></div>
+        <div><div class="phone"><div class="bar">← Pedido · Conferir</div><div class="body"><div class="steps"><div class="on"></div><div class="on"></div><div class="on"></div></div><div class="card"><b>Comercial Exemplo</b> · 2 itens<br><b>R$ 3.547,90</b></div><div class="map">📍 local da venda (±8 m)</div><div class="in">Obs.: entregar pela manhã</div><div class="btn">Gravar pedido</div><div class="muted" style="text-align:center">Fica no aparelho e sobe na próxima sincronização</div></div></div><div class="cap">3. Conferir e gravar</div></div>
+      </div>
+    </div>
+  </div>
+</div>

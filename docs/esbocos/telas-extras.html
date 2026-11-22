@@ -1,0 +1,35 @@
+<style>
+.dev{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:170px;height:340px;border:2px solid #555;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fafafa;font-size:10.5px;color:#222;position:relative}
+.bar{background:#1565c0;color:#fff;padding:6px 8px;font-weight:600;display:flex;justify-content:space-between}
+.body{flex:1;padding:7px;overflow:hidden}
+.card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px;margin-bottom:5px}
+.btn{background:#1565c0;color:#fff;text-align:center;border-radius:6px;padding:6px;margin:5px 0;font-weight:600}
+.muted{color:#888;font-size:9.5px}
+.cap{font-size:11px;color:#777;margin-top:4px;text-align:center;max-width:170px}
+.seg{display:flex;border:1px solid #1565c0;border-radius:6px;overflow:hidden;margin:4px 0 8px}.seg div{flex:1;text-align:center;padding:4px}.seg .on{background:#1565c0;color:#fff}
+.mapbig{height:250px;background:linear-gradient(135deg,#dcedc8,#e3f2fd 60%,#fff3e0);position:relative}
+.pin{position:absolute;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:60px;margin:4px 0}.bars div{flex:1;background:#90caf9;border-radius:2px 2px 0 0}
+.ok{color:#2e7d32}.pend{color:#e65100}
+</style>
+
+<h2>3. Demais telas — proposta para confirmar</h2>
+<p class="subtitle">Sem alternativas aqui: diga o que mudar. Clientes e Produtos seguem o padrão de lista com busca (iguais ao passo 1 e 2 do pedido).</p>
+<div class="dev">
+  <div><div class="phone"><div class="bar">☰ Início <span>⟳</span></div><div class="body"><div class="card"><b>Hoje</b><br>3 pedidos · <b>R$ 2.590,90</b></div><div class="card"><b>Últimos 7 dias</b> (TChart)<div class="bars"><div style="height:30%"></div><div style="height:55%"></div><div style="height:20%"></div><div style="height:80%"></div><div style="height:45%"></div><div style="height:65%"></div><div style="height:90%"></div></div></div><div class="card pend">⚠ 2 pedidos aguardando envio</div><div class="card ok">✔ Pedido #30 faturado na NF-e 123</div></div></div><div class="cap">Início: resumo, gráfico e avisos</div></div>
+  <div><div class="phone"><div class="bar">☰ Mapa <span>⌖</span></div><div class="seg"><div class="on">Clientes</div><div>Pedidos</div></div><div class="mapbig"><span class="pin" style="left:30px;top:40px">📍</span><span class="pin" style="left:95px;top:80px">📍</span><span class="pin" style="left:60px;top:150px">🔵</span><span class="pin" style="left:120px;top:190px">📍</span><div class="card" style="position:absolute;left:10px;right:10px;bottom:6px;font-size:9.5px"><b>Comercial Exemplo</b> · 1,2 km<br>Último pedido 20/11 · <span style="color:#1565c0">Novo pedido › Rota ›</span></div></div></div><div class="cap">Mapa (Leaflet/OSM): clientes ou pedidos; 🔵 = você</div></div>
+  <div><div class="phone"><div class="bar">☰ Relatórios</div><div class="body"><div class="card"><b>Pedidos por período</b><br><span class="muted">01/11 a 22/11 · todos</span></div><div class="card"><b>Espelho do pedido</b><br><span class="muted">pedido #31 — para enviar ao cliente</span></div><div class="card"><b>Vendas por produto</b><br><span class="muted">ranking do período</span></div>Gerar com<div class="seg"><div class="on">Fortes Report</div><div>FastReport</div></div><div class="btn">Gerar PDF</div><div class="muted" style="text-align:center">PDF gerado pela API · abrir / compartilhar</div></div></div><div class="cap">Relatórios: usuário escolhe o motor</div></div>
+  <div><div class="phone"><div class="bar">☰ Sincronizar</div><div class="body"><div class="card"><b>Enviar</b><br><span class="pend">2 pedidos · 1 cliente novo</span></div><div class="card"><b>Receber</b><br><span class="muted">clientes, produtos, status dos pedidos (NF-e)</span></div><div class="btn">Sincronizar agora</div><div class="card ok" style="font-size:9.5px">Última: hoje 08:12 · 42 produtos, 18 clientes</div><div class="card pend" style="font-size:9.5px">#29 recusado pela API: produto inativo — abrir</div></div></div><div class="cap">Sincronizar: envia pendentes e baixa cadastros</div></div>
+</div>
+
+<h2 style="margin-top:28px">4. Recursos extras — quais entram?</h2>
+<p class="subtitle">Sugestões para valorizar o portfólio. Marque quantos quiser (multisseleção).</p>
+<div class="options" data-multiselect>
+  <div class="option" data-choice="assinatura" onclick="toggleSelect(this)"><div class="letter">1</div><div class="content"><h3>Assinatura do cliente na tela</h3><p>Desenho com o dedo/mouse (TPath/Canvas FMX), salvo como PNG e enviado com o pedido; aparece no espelho do pedido. Windows e Android.</p></div></div>
+  <div class="option" data-choice="visita" onclick="toggleSelect(this)"><div class="letter">2</div><div class="content"><h3>Check-in de visita sem venda</h3><p>Registra visita com local, hora e motivo ("sem estoque", "comprador ausente"). Aparece no mapa e num relatório de visitas.</p></div></div>
+  <div class="option" data-choice="rota" onclick="toggleSelect(this)"><div class="letter">3</div><div class="content"><h3>Rota até o cliente</h3><p>Abre o Google Maps/Waze do Android (Intent) com o destino; no Windows abre o OpenStreetMap no navegador.</p></div></div>
+  <div class="option" data-choice="foto" onclick="toggleSelect(this)"><div class="letter">4</div><div class="content"><h3>Foto da fachada do cliente</h3><p>Câmera do Android (TTakePhotoFromCameraAction) anexada ao cadastro do cliente. Só Android.</p></div></div>
+  <div class="option" data-choice="tema" onclick="toggleSelect(this)"><div class="letter">5</div><div class="content"><h3>Tema claro/escuro</h3><p>Dois StyleBooks FMX, alternados nas configurações ou seguindo o sistema.</p></div></div>
+  <div class="option" data-choice="testes" onclick="toggleSelect(this)"><div class="letter">6</div><div class="content"><h3>Testes DUnitX da sincronização e dos cálculos</h3><p>Fila offline, conflitos e totais testados sem API e sem aparelho (como nos outros projetos). Recomendo manter.</p></div></div>
+</div>
