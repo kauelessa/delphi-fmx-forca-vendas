@@ -43,6 +43,8 @@ uses
   Service.Relatorio in '..\src\Services\Service.Relatorio.pas',
   Service.Inicio in '..\src\Services\Service.Inicio.pas',
   Infra.Mapa in '..\src\Infra\Infra.Mapa.pas',
+  Infra.Plataforma.Windows in '..\src\Infra\Infra.Plataforma.Windows.pas',
+  Infra.Localizacao in '..\src\Infra\Infra.Localizacao.pas',
   Test.Fakes in 'Test.Fakes.pas',
   Test.Documento in 'Test.Documento.pas',
   Test.Migracao in 'Test.Migracao.pas',
@@ -52,7 +54,8 @@ uses
   Test.Auth in 'Test.Auth.pas',
   Test.Pedido in 'Test.Pedido.pas',
   Test.Sincronizacao in 'Test.Sincronizacao.pas',
-  Test.Relatorio in 'Test.Relatorio.pas';
+  Test.Relatorio in 'Test.Relatorio.pas',
+  Test.PlataformaWindows in 'Test.PlataformaWindows.pas';
 
 var
   LRunner: ITestRunner;

@@ -112,34 +112,80 @@ begin
   Result := GPlataforma;
 end;
 
+type
+  // Resposta única do GPS. É um objeto (e não uma variável capturada) para não criar ciclo de
+  // referência entre as closures: a da thread do tempo limite e a entregue ao GPS só guardam ele.
+  IRespostaGps = interface
+    procedure Responder(const APosicao: TPosicao);
+    function Evento: TEvent;
+  end;
+
+  TRespostaGps = class(TInterfacedObject, IRespostaGps)
+  private
+    FCallback: TProc<TPosicao>;
+    FRespondido: Integer;
+    FEvento: TEvent;
+  public
+    constructor Create(const ACallback: TProc<TPosicao>);
+    destructor Destroy; override;
+    procedure Responder(const APosicao: TPosicao);
+    function Evento: TEvent;
+  end;
+
+constructor TRespostaGps.Create(const ACallback: TProc<TPosicao>);
+begin
+  inherited Create;
+  FCallback := ACallback;
+  FEvento := TEvent.Create(nil, True, False, '');
+end;
+
+destructor TRespostaGps.Destroy;
+begin
+  FEvento.Free;
+  inherited;
+end;
+
+procedure TRespostaGps.Responder(const APosicao: TPosicao);
+var
+  LCallback: TProc<TPosicao>;
+begin
+  if TInterlocked.CompareExchange(FRespondido, 1, 0) <> 0 then
+    Exit;
+  FEvento.SetEvent; // acorda a thread do tempo limite, que sai sem fazer nada
+  LCallback := FCallback;
+  FCallback := nil;
+  LCallback(APosicao);
+end;
+
+function TRespostaGps.Evento: TEvent;
+begin
+  Result := FEvento;
+end;
+
 procedure ObterPosicaoComLimite(ALocalizacao: ILocalizacao; ATimeoutMs: Integer; const ACallback: TProc<TPosicao>);
 var
-  LRespondido: Integer;
-  LResponder: TProc<TPosicao>;
+  LResposta: IRespostaGps;
 begin
-  LRespondido := 0;
-  LResponder :=
-    procedure(APosicao: TPosicao)
-    begin
-      if TInterlocked.CompareExchange(LRespondido, 1, 0) = 0 then
-        ACallback(APosicao);
-    end;
-
+  LResposta := TRespostaGps.Create(ACallback);
   TThread.CreateAnonymousThread(
     procedure
     begin
-      Sleep(ATimeoutMs);
-      TThread.Queue(nil,
-        procedure
-        begin
-          LResponder(TPosicao.Invalida);
-        end);
+      if LResposta.Evento.WaitFor(ATimeoutMs) = wrTimeout then
+        TThread.Queue(nil,
+          procedure
+          begin
+            LResposta.Responder(TPosicao.Invalida);
+          end);
     end).Start;
 
   if ALocalizacao = nil then
-    LResponder(TPosicao.Invalida)
+    LResposta.Responder(TPosicao.Invalida)
   else
-    ALocalizacao.Obter(ATimeoutMs, LResponder);
+    ALocalizacao.Obter(ATimeoutMs,
+      procedure(APosicao: TPosicao)
+      begin
+        LResposta.Responder(APosicao);
+      end);
 end;
 
 end.
