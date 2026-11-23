@@ -45,6 +45,7 @@ uses
   Infra.Mapa in '..\src\Infra\Infra.Mapa.pas',
   Infra.Plataforma.Windows in '..\src\Infra\Infra.Plataforma.Windows.pas',
   Infra.Localizacao in '..\src\Infra\Infra.Localizacao.pas',
+  Infra.Tema in '..\src\Infra\Infra.Tema.pas',
   Test.Fakes in 'Test.Fakes.pas',
   Test.Documento in 'Test.Documento.pas',
   Test.Migracao in 'Test.Migracao.pas',
@@ -55,7 +56,8 @@ uses
   Test.Pedido in 'Test.Pedido.pas',
   Test.Sincronizacao in 'Test.Sincronizacao.pas',
   Test.Relatorio in 'Test.Relatorio.pas',
-  Test.PlataformaWindows in 'Test.PlataformaWindows.pas';
+  Test.PlataformaWindows in 'Test.PlataformaWindows.pas',
+  Test.Tema in 'Test.Tema.pas';
 
 var
   LRunner: ITestRunner;

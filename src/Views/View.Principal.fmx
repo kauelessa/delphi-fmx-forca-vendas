@@ -2,10 +2,12 @@ object frmPrincipal: TfrmPrincipal
   Left = 0
   Top = 0
   Caption = 'For'#231'a de Vendas'
-  ClientHeight = 640
-  ClientWidth = 400
+  ClientHeight = 720
+  ClientWidth = 1040
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
   DesignerMasterStyle = 0
 end

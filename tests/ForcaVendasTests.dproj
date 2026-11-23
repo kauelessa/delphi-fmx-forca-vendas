@@ -75,6 +75,7 @@
         <DCCReference Include="..\src\Infra\Infra.Mapa.pas"/>
         <DCCReference Include="..\src\Infra\Infra.Plataforma.Windows.pas"/>
         <DCCReference Include="..\src\Infra\Infra.Localizacao.pas"/>
+        <DCCReference Include="..\src\Infra\Infra.Tema.pas"/>
         <DCCReference Include="Test.Fakes.pas"/>
         <DCCReference Include="Test.Documento.pas"/>
         <DCCReference Include="Test.Migracao.pas"/>
@@ -86,6 +87,7 @@
         <DCCReference Include="Test.Sincronizacao.pas"/>
         <DCCReference Include="Test.Relatorio.pas"/>
         <DCCReference Include="Test.PlataformaWindows.pas"/>
+        <DCCReference Include="Test.Tema.pas"/>
         <RcCompile Include="..\database\ForcaVendasBanco.rc">
             <Form>..\database\ForcaVendasBanco.res</Form>
         </RcCompile>
