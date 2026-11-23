@@ -87,6 +87,12 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="src\Infra\Infra.Plataforma.pas"/>
+        <DCCReference Include="src\Infra\Infra.Localizacao.pas"/>
+        <DCCReference Include="src\Infra\Infra.Plataforma.Windows.pas"/>
+        <DCCReference Include="src\Infra\Infra.Android.Keystore.pas"/>
+        <DCCReference Include="src\Infra\Infra.Plataforma.Android.pas"/>
+        <DCCReference Include="src\Views\View.LeitorCodigo.pas"/>
         <DCCReference Include="src\Views\View.Principal.pas">
             <Form>frmPrincipal</Form>
             <FormType>fmx</FormType>

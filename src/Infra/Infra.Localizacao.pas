@@ -27,7 +27,7 @@ implementation
 
 uses
   System.Classes, System.Math, System.SyncObjs
-  {$IFDEF ANDROID}, System.Permissions{$ENDIF};
+  {$IFDEF ANDROID}, System.Types, System.Permissions{$ENDIF};
 
 constructor TLocalizacaoSensor.Create;
 begin
