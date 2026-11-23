@@ -21,6 +21,8 @@ type
     procedure Valido_TamanhoErrado;
     [Test]
     procedure SoNumeros_TiraMascara;
+    [Test]
+    procedure Formatar_CpfECnpj;
   end;
 
 implementation
@@ -56,6 +58,13 @@ end;
 procedure TTestDocumento.SoNumeros_TiraMascara;
 begin
   Assert.AreEqual('11222333000181', TDocumento.SoNumeros('11.222.333/0001-81'));
+end;
+
+procedure TTestDocumento.Formatar_CpfECnpj;
+begin
+  Assert.AreEqual('529.982.247-25', TDocumento.Formatar('52998224725'));
+  Assert.AreEqual('11.222.333/0001-81', TDocumento.Formatar('11222333000181'));
+  Assert.AreEqual('123', TDocumento.Formatar('123'), 'tamanho estranho fica como veio');
 end;
 
 initialization

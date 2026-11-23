@@ -51,6 +51,10 @@ uses
   View.Login in 'src\Views\View.Login.pas',
   View.Sincronizar in 'src\Views\View.Sincronizar.pas',
   View.Configuracoes in 'src\Views\View.Configuracoes.pas',
+  View.SeletorCliente in 'src\Views\View.SeletorCliente.pas',
+  View.Clientes in 'src\Views\View.Clientes.pas',
+  View.Produtos in 'src\Views\View.Produtos.pas',
+  View.Visitas in 'src\Views\View.Visitas.pas',
   View.Principal in 'src\Views\View.Principal.pas' {frmPrincipal};
 
 {$R *.res}

@@ -134,6 +134,10 @@
         <DCCReference Include="src\Views\View.Login.pas"/>
         <DCCReference Include="src\Views\View.Sincronizar.pas"/>
         <DCCReference Include="src\Views\View.Configuracoes.pas"/>
+        <DCCReference Include="src\Views\View.SeletorCliente.pas"/>
+        <DCCReference Include="src\Views\View.Clientes.pas"/>
+        <DCCReference Include="src\Views\View.Produtos.pas"/>
+        <DCCReference Include="src\Views\View.Visitas.pas"/>
         <DCCReference Include="src\Views\View.Principal.pas">
             <Form>frmPrincipal</Form>
             <FormType>fmx</FormType>

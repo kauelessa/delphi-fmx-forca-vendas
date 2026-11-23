@@ -63,7 +63,7 @@ implementation
 
 uses
   FMX.Platform, Infra.Tema, Controller.App, Service.Sincronizacao, View.Estilo, View.Sincronizar,
-  View.Configuracoes, View.EmBreve;
+  View.Configuracoes, View.EmBreve, View.SeletorCliente, View.Clientes, View.Produtos, View.Visitas;
 
 function SistemaEscuro: Boolean;
 var
@@ -271,6 +271,25 @@ end;
 function TfrmPrincipal.CriarTela(AArea: TArea): TTela;
 begin
   case AArea of
+    TArea.Clientes:
+      begin
+        Result := TTelaClientes.Create(Self);
+        TTelaClientes(Result).AoCheckIn :=
+          procedure(ACliente: TClienteEscolhido)
+          begin
+            Abrir(TArea.Visitas);
+            TTelaVisitas(Tela(TArea.Visitas)).IniciarCheckIn(ACliente);
+          end;
+        TTelaClientes(Result).AoNovoPedido :=
+          procedure(ACliente: TClienteEscolhido)
+          begin
+            Abrir(TArea.Pedidos);
+          end;
+      end;
+    TArea.Produtos:
+      Result := TTelaProdutos.Create(Self);
+    TArea.Visitas:
+      Result := TTelaVisitas.Create(Self);
     TArea.Sincronizar:
       Result := TTelaSincronizar.Create(Self);
     TArea.Configuracoes:
@@ -342,7 +361,7 @@ begin
       if FTelas[TArea.Sincronizar] <> nil then
         TTelaSincronizar(FTelas[TArea.Sincronizar]).Sincronizou(AResultado);
       if FTelas[FAtual] <> nil then
-        FTelas[FAtual].Mostrar;
+        FTelas[FAtual].Atualizar;
     end);
 end;
 

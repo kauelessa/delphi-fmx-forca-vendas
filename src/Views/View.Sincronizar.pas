@@ -15,7 +15,7 @@ type
     FBotao: TRectangle;
     FRecusados: TRectangle;
     procedure SincronizarClick(Sender: TObject);
-    procedure Atualizar;
+    procedure AtualizarResumo;
   protected
     procedure Montar; override;
   public
@@ -54,7 +54,7 @@ begin
   FRecusados := NovoCartao(FCorpo);
 end;
 
-procedure TTelaSincronizar.Atualizar;
+procedure TTelaSincronizar.AtualizarResumo;
 var
   LPendentes: TContagemPendentes;
   LRecusados: TArray<string>;
@@ -89,7 +89,7 @@ end;
 
 procedure TTelaSincronizar.Mostrar;
 begin
-  Atualizar;
+  AtualizarResumo;
 end;
 
 procedure TTelaSincronizar.Sincronizou(const AResultado: TResultadoSync);
@@ -106,7 +106,7 @@ begin
     FProgresso.Text := Format('Pronto: %d enviados, %d recusados, %d recebidos.',
       [AResultado.Enviados, AResultado.Recusados, AResultado.Recebidos]);
   end;
-  Atualizar;
+  AtualizarResumo;
 end;
 
 procedure TTelaSincronizar.SincronizarClick(Sender: TObject);

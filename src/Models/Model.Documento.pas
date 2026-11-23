@@ -11,6 +11,8 @@ type
     class function SoNumeros(const ATexto: string): string; static;
     /// CPF (11) ou CNPJ (14) com dígitos verificadores certos; aceita máscara.
     class function Valido(const ADocumento: string): Boolean; static;
+    /// 000.000.000-00 ou 00.000.000/0000-00; outro tamanho volta como veio.
+    class function Formatar(const ADocumento: string): string; static;
   end;
 
 implementation
@@ -45,6 +47,19 @@ begin
   for C in ATexto do
     if CharInSet(C, ['0'..'9']) then
       Result := Result + C;
+end;
+
+class function TDocumento.Formatar(const ADocumento: string): string;
+var
+  N: string;
+begin
+  N := SoNumeros(ADocumento);
+  case Length(N) of
+    11: Result := Format('%s.%s.%s-%s', [Copy(N, 1, 3), Copy(N, 4, 3), Copy(N, 7, 3), Copy(N, 10, 2)]);
+    14: Result := Format('%s.%s.%s/%s-%s', [Copy(N, 1, 2), Copy(N, 3, 3), Copy(N, 6, 3), Copy(N, 9, 4), Copy(N, 13, 2)]);
+  else
+    Result := ADocumento;
+  end;
 end;
 
 class function TDocumento.Valido(const ADocumento: string): Boolean;

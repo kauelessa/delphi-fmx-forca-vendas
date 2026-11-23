@@ -43,6 +43,7 @@ type
     FSync: TSincronizacaoService;
     FRelatorios: TRelatorioService;
     FInicio: TInicioService;
+    FUltimaPosicao: TPosicao;
     procedure MontarServicosDaApi;
     procedure LiberarServicosDaApi;
   public
@@ -62,6 +63,9 @@ type
     function Recusados: TArray<string>;
     /// Sincroniza numa thread; AProgresso e AFim chegam na thread da tela. Se já houver uma
     /// rodando, AFim recebe o erro "já em andamento".
+    /// Pede a posição ao GPS (até 10 s) e guarda a última válida para as listas por distância.
+    procedure ObterPosicao(const ACallback: TProc<TPosicao>);
+    property UltimaPosicao: TPosicao read FUltimaPosicao;
     procedure SincronizarEmSegundoPlano(const AProgresso: TProc<string>; const AFim: TProc<TResultadoSync>);
     property Auth: TAuthService read FAuth;
     property Pedidos: TPedidoService read FPedidoService;
@@ -243,6 +247,18 @@ begin
     LPedidos.Free;
     LClientes.Free;
   end;
+end;
+
+procedure TApp.ObterPosicao(const ACallback: TProc<TPosicao>);
+begin
+  ObterPosicaoComLimite(Plataforma.Localizacao, 10000,
+    procedure(APosicao: TPosicao)
+    begin
+      if APosicao.Valida then
+        FUltimaPosicao := APosicao;
+      if Assigned(ACallback) then
+        ACallback(APosicao);
+    end);
 end;
 
 procedure TApp.SincronizarEmSegundoPlano(const AProgresso: TProc<string>; const AFim: TProc<TResultadoSync>);

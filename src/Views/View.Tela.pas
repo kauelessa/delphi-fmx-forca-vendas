@@ -23,10 +23,16 @@ type
     procedure Limpar(AContainer: TFmxObject);
     /// Recalcula a altura do corpo pelo que está nele (chamar depois de montar ou recarregar).
     procedure AjustarAltura;
+    /// Roda AProc na volta da fila. Para trocar o conteúdo da tela a partir de um clique de
+    /// algo que está nela (liberar o controle no meio do próprio evento derruba o app).
+    procedure Depois(const AProc: TProc);
   public
     constructor Create(AOwner: TComponent); override;
     function Titulo: string; virtual; abstract;
+    /// A tela foi aberta pelo menu (volta ao estado inicial dela).
     procedure Mostrar; virtual;
+    /// Os dados mudaram (fim da sincronização): recarrega sem tirar o vendedor do que está fazendo.
+    procedure Atualizar; virtual;
     /// Remede textos e cartões. O principal chama depois que a tela aparece e está alinhada:
     /// antes disso as larguras ainda não são as finais.
     procedure Reajustar;
@@ -109,6 +115,20 @@ end;
 
 procedure TTela.Mostrar;
 begin
+end;
+
+procedure TTela.Atualizar;
+begin
+  Mostrar;
+end;
+
+procedure TTela.Depois(const AProc: TProc);
+begin
+  TThread.ForceQueue(nil,
+    procedure
+    begin
+      AProc();
+    end);
 end;
 
 procedure TTela.Reajustar;
