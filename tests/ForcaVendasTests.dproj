@@ -41,7 +41,13 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="..\src\Models\Model.Documento.pas"/>
+        <DCCReference Include="..\src\Infra\Infra.Conexao.pas"/>
+        <DCCReference Include="..\src\Infra\Infra.Migracao.pas"/>
         <DCCReference Include="Test.Documento.pas"/>
+        <DCCReference Include="Test.Migracao.pas"/>
+        <RcCompile Include="..\database\ForcaVendasBanco.rc">
+            <Form>..\database\ForcaVendasBanco.res</Form>
+        </RcCompile>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

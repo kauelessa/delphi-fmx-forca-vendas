@@ -1,0 +1,2 @@
+// scripts de migração embutidos no executável; mantenha a mesma ordem da constante SCRIPTS (Infra.Migracao)
+001_ESTRUTURA RCDATA "001_estrutura.sql"

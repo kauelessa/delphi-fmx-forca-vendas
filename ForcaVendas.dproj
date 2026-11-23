@@ -87,6 +87,9 @@
             <Form>frmPrincipal</Form>
             <FormType>fmx</FormType>
         </DCCReference>
+        <RcCompile Include="database\ForcaVendasBanco.rc">
+            <Form>database\ForcaVendasBanco.res</Form>
+        </RcCompile>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

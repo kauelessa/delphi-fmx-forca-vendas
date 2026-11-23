@@ -6,6 +6,7 @@ uses
   View.Principal in 'src\Views\View.Principal.pas' {frmPrincipal};
 
 {$R *.res}
+{$R 'database\ForcaVendasBanco.res' 'database\ForcaVendasBanco.rc'}
 
 begin
   Application.Initialize;

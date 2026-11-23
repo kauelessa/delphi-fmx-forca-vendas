@@ -1,6 +1,8 @@
 program ForcaVendasTests;
 
 {$APPTYPE CONSOLE}
+
+{$R '..\database\ForcaVendasBanco.res' '..\database\ForcaVendasBanco.rc'}
 {$STRONGLINKTYPES ON}
 
 uses
@@ -9,7 +11,10 @@ uses
   DUnitX.Loggers.Xml.NUnit,
   DUnitX.TestFramework,
   Model.Documento in '..\src\Models\Model.Documento.pas',
-  Test.Documento in 'Test.Documento.pas';
+  Infra.Conexao in '..\src\Infra\Infra.Conexao.pas',
+  Infra.Migracao in '..\src\Infra\Infra.Migracao.pas',
+  Test.Documento in 'Test.Documento.pas',
+  Test.Migracao in 'Test.Migracao.pas';
 
 var
   LRunner: ITestRunner;
