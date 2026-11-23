@@ -169,7 +169,8 @@ begin
 
   if AResposta.Status = 401 then
     raise EApiNaoAutorizado.Create(LErro, 401);
-  if AResposta.Status >= 500 then
+  // 501 = recurso que a API não tem (ex.: FastReport fora da instalação): repetir não resolve
+  if (AResposta.Status >= 500) and (AResposta.Status <> 501) then
     raise EApiIndisponivel.Create(LErro, AResposta.Status);
   raise EApiRecusa.Create(LErro, AResposta.Status);
 end;
