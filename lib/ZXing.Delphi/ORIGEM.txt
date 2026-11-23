@@ -1,0 +1,3 @@
+ZXing.Delphi (https://github.com/Spelt/ZXing.Delphi), licença Apache 2.0 (ver LICENSE).
+Commit copiado: f9cf6d8e3ba97bee027a607b75995a54d904e60c (24/10/2026).
+Só as units de Lib/Classes, numa pasta só (os nomes não se repetem); nenhuma alteração no código.
