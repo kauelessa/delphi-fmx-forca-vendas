@@ -26,9 +26,14 @@ uses
   Repository.Visita in '..\src\Repositories\Repository.Visita.pas',
   Repository.Sessao in '..\src\Repositories\Repository.Sessao.pas',
   Repository.Config in '..\src\Repositories\Repository.Config.pas',
+  Infra.Http in '..\src\Infra\Infra.Http.pas',
+  Infra.Json in '..\src\Infra\Infra.Json.pas',
+  Infra.ApiCliente in '..\src\Infra\Infra.ApiCliente.pas',
+  Test.Fakes in 'Test.Fakes.pas',
   Test.Documento in 'Test.Documento.pas',
   Test.Migracao in 'Test.Migracao.pas',
-  Test.Repositorios in 'Test.Repositorios.pas';
+  Test.Repositorios in 'Test.Repositorios.pas',
+  Test.ApiCliente in 'Test.ApiCliente.pas';
 
 var
   LRunner: ITestRunner;

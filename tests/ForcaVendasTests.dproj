@@ -56,9 +56,14 @@
         <DCCReference Include="..\src\Repositories\Repository.Visita.pas"/>
         <DCCReference Include="..\src\Repositories\Repository.Sessao.pas"/>
         <DCCReference Include="..\src\Repositories\Repository.Config.pas"/>
+        <DCCReference Include="..\src\Infra\Infra.Http.pas"/>
+        <DCCReference Include="..\src\Infra\Infra.Json.pas"/>
+        <DCCReference Include="..\src\Infra\Infra.ApiCliente.pas"/>
+        <DCCReference Include="Test.Fakes.pas"/>
         <DCCReference Include="Test.Documento.pas"/>
         <DCCReference Include="Test.Migracao.pas"/>
         <DCCReference Include="Test.Repositorios.pas"/>
+        <DCCReference Include="Test.ApiCliente.pas"/>
         <RcCompile Include="..\database\ForcaVendasBanco.rc">
             <Form>..\database\ForcaVendasBanco.res</Form>
         </RcCompile>
