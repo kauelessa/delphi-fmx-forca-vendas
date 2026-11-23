@@ -77,7 +77,14 @@ type
 procedure RegistrarPlataforma(const APlataforma: TPlataforma);
 function Plataforma: TPlataforma;
 
+/// Pede a posição e garante UMA resposta na thread principal: a do GPS ou, se ele não
+/// responder em ATimeoutMs, TPosicao.Invalida (a venda nunca espera o GPS para sempre).
+procedure ObterPosicaoComLimite(ALocalizacao: ILocalizacao; ATimeoutMs: Integer; const ACallback: TProc<TPosicao>);
+
 implementation
+
+uses
+  System.Classes, System.SyncObjs;
 
 var
   GPlataforma: TPlataforma;
@@ -103,6 +110,36 @@ end;
 function Plataforma: TPlataforma;
 begin
   Result := GPlataforma;
+end;
+
+procedure ObterPosicaoComLimite(ALocalizacao: ILocalizacao; ATimeoutMs: Integer; const ACallback: TProc<TPosicao>);
+var
+  LRespondido: Integer;
+  LResponder: TProc<TPosicao>;
+begin
+  LRespondido := 0;
+  LResponder :=
+    procedure(APosicao: TPosicao)
+    begin
+      if TInterlocked.CompareExchange(LRespondido, 1, 0) = 0 then
+        ACallback(APosicao);
+    end;
+
+  TThread.CreateAnonymousThread(
+    procedure
+    begin
+      Sleep(ATimeoutMs);
+      TThread.Queue(nil,
+        procedure
+        begin
+          LResponder(TPosicao.Invalida);
+        end);
+    end).Start;
+
+  if ALocalizacao = nil then
+    LResponder(TPosicao.Invalida)
+  else
+    ALocalizacao.Obter(ATimeoutMs, LResponder);
 end;
 
 end.

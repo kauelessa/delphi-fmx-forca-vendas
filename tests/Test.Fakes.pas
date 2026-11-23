@@ -47,6 +47,14 @@ type
     function Decifrar(const ACifrado: TBytes): string;
   end;
 
+  // responde na hora com Posicao; NuncaResponde simula GPS mudo
+  TLocalizacaoFake = class(TInterfacedObject, ILocalizacao)
+  public
+    Posicao: TPosicao;
+    NuncaResponde: Boolean;
+    procedure Obter(ATimeoutMs: Integer; const ACallback: TProc<TPosicao>);
+  end;
+
   TBiometriaFake = class(TInterfacedObject, IBiometria)
   public
     Disponivel: Boolean;
@@ -124,6 +132,14 @@ end;
 procedure TCofreFake.Esquecer;
 begin
   Esqueceu := True;
+end;
+
+{ TLocalizacaoFake }
+
+procedure TLocalizacaoFake.Obter(ATimeoutMs: Integer; const ACallback: TProc<TPosicao>);
+begin
+  if not NuncaResponde then
+    ACallback(Posicao);
 end;
 
 { TBiometriaFake }

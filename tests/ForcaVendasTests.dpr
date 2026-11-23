@@ -33,13 +33,20 @@ uses
   Infra.Json in '..\src\Infra\Infra.Json.pas',
   Infra.ApiCliente in '..\src\Infra\Infra.ApiCliente.pas',
   Service.Auth in '..\src\Services\Service.Auth.pas',
+  Model.Uuid in '..\src\Models\Model.Uuid.pas',
+  Model.Geo in '..\src\Models\Model.Geo.pas',
+  Model.CodigoLido in '..\src\Models\Model.CodigoLido.pas',
+  Service.Pedido in '..\src\Services\Service.Pedido.pas',
+  Service.Cliente in '..\src\Services\Service.Cliente.pas',
+  Service.Visita in '..\src\Services\Service.Visita.pas',
   Test.Fakes in 'Test.Fakes.pas',
   Test.Documento in 'Test.Documento.pas',
   Test.Migracao in 'Test.Migracao.pas',
   Test.Repositorios in 'Test.Repositorios.pas',
   Test.ApiCliente in 'Test.ApiCliente.pas',
   Test.Senha in 'Test.Senha.pas',
-  Test.Auth in 'Test.Auth.pas';
+  Test.Auth in 'Test.Auth.pas',
+  Test.Pedido in 'Test.Pedido.pas';
 
 var
   LRunner: ITestRunner;
