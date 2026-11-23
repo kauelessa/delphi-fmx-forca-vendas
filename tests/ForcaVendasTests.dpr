@@ -39,6 +39,7 @@ uses
   Service.Pedido in '..\src\Services\Service.Pedido.pas',
   Service.Cliente in '..\src\Services\Service.Cliente.pas',
   Service.Visita in '..\src\Services\Service.Visita.pas',
+  Service.Sincronizacao in '..\src\Services\Service.Sincronizacao.pas',
   Test.Fakes in 'Test.Fakes.pas',
   Test.Documento in 'Test.Documento.pas',
   Test.Migracao in 'Test.Migracao.pas',
@@ -46,7 +47,8 @@ uses
   Test.ApiCliente in 'Test.ApiCliente.pas',
   Test.Senha in 'Test.Senha.pas',
   Test.Auth in 'Test.Auth.pas',
-  Test.Pedido in 'Test.Pedido.pas';
+  Test.Pedido in 'Test.Pedido.pas',
+  Test.Sincronizacao in 'Test.Sincronizacao.pas';
 
 var
   LRunner: ITestRunner;

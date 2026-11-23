@@ -69,6 +69,7 @@
         <DCCReference Include="..\src\Services\Service.Pedido.pas"/>
         <DCCReference Include="..\src\Services\Service.Cliente.pas"/>
         <DCCReference Include="..\src\Services\Service.Visita.pas"/>
+        <DCCReference Include="..\src\Services\Service.Sincronizacao.pas"/>
         <DCCReference Include="Test.Fakes.pas"/>
         <DCCReference Include="Test.Documento.pas"/>
         <DCCReference Include="Test.Migracao.pas"/>
@@ -77,6 +78,7 @@
         <DCCReference Include="Test.Senha.pas"/>
         <DCCReference Include="Test.Auth.pas"/>
         <DCCReference Include="Test.Pedido.pas"/>
+        <DCCReference Include="Test.Sincronizacao.pas"/>
         <RcCompile Include="..\database\ForcaVendasBanco.rc">
             <Form>..\database\ForcaVendasBanco.res</Form>
         </RcCompile>
