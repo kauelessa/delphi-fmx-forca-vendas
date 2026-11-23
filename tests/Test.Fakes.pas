@@ -3,7 +3,7 @@
 interface
 
 uses
-  System.SysUtils, System.Generics.Collections, Infra.Http;
+  System.SysUtils, System.Generics.Collections, Infra.Http, Infra.Plataforma;
 
 type
   THttpChamada = record
@@ -32,6 +32,28 @@ type
     function Rotas: string; // 'POST /clientes, POST /pedidos, ...' na ordem em que foram chamadas
   end;
 
+  // "cifra" invertendo o texto: dá para conferir que o claro não ficou no banco
+  TCofreFake = class(TInterfacedObject, ICofreSegredos)
+  public
+    ExigeBiometriaValor: Boolean;
+    FalhaAoAbrir: TFalhaCofre;
+    Esqueceu: Boolean;
+    constructor Create;
+    function Disponivel: Boolean;
+    function ExigeBiometria: Boolean;
+    function Guardar(const ASegredo: string): TBytes;
+    procedure Abrir(const ACifrado: TBytes; const ASucesso: TProc<string>; const AFalha: TProc<TFalhaCofre>);
+    procedure Esquecer;
+    function Decifrar(const ACifrado: TBytes): string;
+  end;
+
+  TBiometriaFake = class(TInterfacedObject, IBiometria)
+  public
+    Disponivel: Boolean;
+    function EstaDisponivel: Boolean;
+    function IBiometria.Disponivel = EstaDisponivel;
+  end;
+
 const
   URL_TESTE = 'http://api.teste';
 
@@ -42,7 +64,7 @@ function JwtFalso(AUsuarioId: Integer; const ANome, ALogin: string): string;
 implementation
 
 uses
-  System.NetEncoding;
+  System.NetEncoding, System.StrUtils;
 
 function Resposta(AStatus: Integer; const ACorpo: string): THttpResposta;
 begin
@@ -61,6 +83,54 @@ function JwtFalso(AUsuarioId: Integer; const ANome, ALogin: string): string;
 begin
   Result := Base64Url('{"alg":"HS256","typ":"JWT"}') + '.' +
     Base64Url(Format('{"sub":"%d","nome":"%s","login":"%s"}', [AUsuarioId, ANome, ALogin])) + '.assinatura';
+end;
+
+{ TCofreFake }
+
+constructor TCofreFake.Create;
+begin
+  inherited;
+  ExigeBiometriaValor := True;
+end;
+
+function TCofreFake.Disponivel: Boolean;
+begin
+  Result := True;
+end;
+
+function TCofreFake.ExigeBiometria: Boolean;
+begin
+  Result := ExigeBiometriaValor;
+end;
+
+function TCofreFake.Guardar(const ASegredo: string): TBytes;
+begin
+  Result := TEncoding.UTF8.GetBytes('#' + ReverseString(ASegredo));
+end;
+
+function TCofreFake.Decifrar(const ACifrado: TBytes): string;
+begin
+  Result := ReverseString(TEncoding.UTF8.GetString(ACifrado).Substring(1));
+end;
+
+procedure TCofreFake.Abrir(const ACifrado: TBytes; const ASucesso: TProc<string>; const AFalha: TProc<TFalhaCofre>);
+begin
+  if FalhaAoAbrir <> TFalhaCofre.Nenhuma then
+    AFalha(FalhaAoAbrir)
+  else
+    ASucesso(Decifrar(ACifrado));
+end;
+
+procedure TCofreFake.Esquecer;
+begin
+  Esqueceu := True;
+end;
+
+{ TBiometriaFake }
+
+function TBiometriaFake.EstaDisponivel: Boolean;
+begin
+  Result := Disponivel;
 end;
 
 constructor THttpFake.Create;

@@ -14,6 +14,8 @@ type
     procedure Apagar;
     /// Apaga tudo o que é do vendedor (cadastros, pedidos, visitas, marcas); CONFIG fica.
     procedure ApagarDadosDoUsuario;
+    /// Algo criado ou alterado no aparelho que a API ainda não recebeu.
+    function TemPendencias: Boolean;
     /// Marca de tempo do servidor do último recebimento; '' = nunca recebeu.
     function MarcaSync(const AEntidade: string): string;
     procedure GravarMarcaSync(const AEntidade, AServidorEm: string);
@@ -28,6 +30,7 @@ type
     procedure Gravar(ASessao: TSessaoLocal);
     procedure Apagar;
     procedure ApagarDadosDoUsuario;
+    function TemPendencias: Boolean;
     function MarcaSync(const AEntidade: string): string;
     procedure GravarMarcaSync(const AEntidade, AServidorEm: string);
   end;
@@ -109,6 +112,15 @@ begin
     FConexao.Connection.Rollback;
     raise;
   end;
+end;
+
+function TSessaoRepository.TemPendencias: Boolean;
+begin
+  Result := FConexao.Connection.ExecSQLScalar(
+    'SELECT (SELECT COUNT(*) FROM CLIENTE WHERE SITUACAO_SYNC IN (''PENDENTE'', ''RECUSADO'') ' +
+    '          OR LOCAL_PENDENTE = 1 OR FOTO_PENDENTE = 1) + ' +
+    '       (SELECT COUNT(*) FROM PEDIDO WHERE SITUACAO_SYNC IN (''PENDENTE'', ''RECUSADO'')) + ' +
+    '       (SELECT COUNT(*) FROM VISITA WHERE SITUACAO_SYNC IN (''PENDENTE'', ''RECUSADO''))') > 0;
 end;
 
 function TSessaoRepository.MarcaSync(const AEntidade: string): string;

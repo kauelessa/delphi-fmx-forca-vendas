@@ -26,14 +26,20 @@ uses
   Repository.Visita in '..\src\Repositories\Repository.Visita.pas',
   Repository.Sessao in '..\src\Repositories\Repository.Sessao.pas',
   Repository.Config in '..\src\Repositories\Repository.Config.pas',
+  Model.Excecoes in '..\src\Models\Model.Excecoes.pas',
+  Infra.Plataforma in '..\src\Infra\Infra.Plataforma.pas',
+  Infra.Senha in '..\src\Infra\Infra.Senha.pas',
   Infra.Http in '..\src\Infra\Infra.Http.pas',
   Infra.Json in '..\src\Infra\Infra.Json.pas',
   Infra.ApiCliente in '..\src\Infra\Infra.ApiCliente.pas',
+  Service.Auth in '..\src\Services\Service.Auth.pas',
   Test.Fakes in 'Test.Fakes.pas',
   Test.Documento in 'Test.Documento.pas',
   Test.Migracao in 'Test.Migracao.pas',
   Test.Repositorios in 'Test.Repositorios.pas',
-  Test.ApiCliente in 'Test.ApiCliente.pas';
+  Test.ApiCliente in 'Test.ApiCliente.pas',
+  Test.Senha in 'Test.Senha.pas',
+  Test.Auth in 'Test.Auth.pas';
 
 var
   LRunner: ITestRunner;
