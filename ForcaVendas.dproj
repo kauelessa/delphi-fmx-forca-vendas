@@ -138,6 +138,10 @@
         <DCCReference Include="src\Views\View.Clientes.pas"/>
         <DCCReference Include="src\Views\View.Produtos.pas"/>
         <DCCReference Include="src\Views\View.Visitas.pas"/>
+        <DCCReference Include="src\Views\Componentes\Comp.Assinatura.pas"/>
+        <DCCReference Include="src\Views\Componentes\Comp.MapaLocal.pas"/>
+        <DCCReference Include="src\Views\View.Pedidos.pas"/>
+        <DCCReference Include="src\Views\View.PedidoNovo.pas"/>
         <DCCReference Include="src\Views\View.Principal.pas">
             <Form>frmPrincipal</Form>
             <FormType>fmx</FormType>

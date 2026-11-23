@@ -14,7 +14,8 @@ uses
 
 type
   {$SCOPEDENUMS ON}
-  TArea = (Inicio, Clientes, Produtos, Pedidos, Mapa, Visitas, Relatorios, Sincronizar, Configuracoes);
+  // PedidoNovo não aparece no menu: abre pelos Pedidos e pelo detalhe do cliente
+  TArea = (Inicio, Clientes, Produtos, Pedidos, Mapa, Visitas, Relatorios, Sincronizar, Configuracoes, PedidoNovo);
   {$SCOPEDENUMS OFF}
 
   TfrmPrincipal = class(TForm)
@@ -55,7 +56,7 @@ var
 
 const
   NOMES_AREA: array[TArea] of string = ('Início', 'Clientes', 'Produtos', 'Pedidos', 'Mapa', 'Visitas',
-    'Relatórios', 'Sincronizar', 'Configurações');
+    'Relatórios', 'Sincronizar', 'Configurações', 'Novo pedido');
 
 implementation
 
@@ -63,7 +64,7 @@ implementation
 
 uses
   FMX.Platform, Infra.Tema, Controller.App, Service.Sincronizacao, View.Estilo, View.Sincronizar,
-  View.Configuracoes, View.EmBreve, View.SeletorCliente, View.Clientes, View.Produtos, View.Visitas;
+  View.Configuracoes, View.EmBreve, View.SeletorCliente, View.Clientes, View.Produtos, View.Visitas, View.Pedidos, View.PedidoNovo;
 
 function SistemaEscuro: Boolean;
 var
@@ -151,7 +152,7 @@ begin
   LItens := TVertScrollBox.Create(FMenu);
   LItens.Parent := FMenu;
   LItens.Align := TAlignLayout.Client;
-  for A := Low(TArea) to High(TArea) do
+  for A := Low(TArea) to TArea.Configuracoes do
   begin
     LItem := NovoLabel(LItens, NOMES_AREA[A], 16, Paleta.MenuTexto, False, TAlignLayout.Top);
     LItem.AutoSize := False;
@@ -283,7 +284,48 @@ begin
         TTelaClientes(Result).AoNovoPedido :=
           procedure(ACliente: TClienteEscolhido)
           begin
+            Abrir(TArea.PedidoNovo);
+            TTelaPedidoNovo(Tela(TArea.PedidoNovo)).ComCliente(ACliente);
+          end;
+      end;
+    TArea.Pedidos:
+      begin
+        Result := TTelaPedidos.Create(Self);
+        TTelaPedidos(Result).AoNovo :=
+          procedure
+          begin
+            Abrir(TArea.PedidoNovo);
+          end;
+        TTelaPedidos(Result).AoEditar :=
+          procedure(AIdLocal: Integer)
+          begin
+            Abrir(TArea.PedidoNovo);
+            TTelaPedidoNovo(Tela(TArea.PedidoNovo)).Editar(AIdLocal);
+            FTitulo.Text := Tela(TArea.PedidoNovo).Titulo;
+          end;
+      end;
+    TArea.PedidoNovo:
+      begin
+        Result := TTelaPedidoNovo.Create(Self);
+        TTelaPedidoNovo(Result).AoSair :=
+          procedure
+          begin
             Abrir(TArea.Pedidos);
+          end;
+        TTelaPedidoNovo(Result).AoNovoCliente :=
+          procedure
+          begin
+            Abrir(TArea.Clientes);
+            TTelaClientes(Tela(TArea.Clientes)).NovoCliente;
+          end;
+        TTelaPedidoNovo(Result).AoGravou :=
+          procedure(AComLocal: Boolean)
+          begin
+            Abrir(TArea.Pedidos);
+            TTelaPedidos(Tela(TArea.Pedidos)).Gravado(AComLocal);
+            // com conexão o pedido já segue para a API
+            if App.Auth.Online then
+              Sincronizar;
           end;
       end;
     TArea.Produtos:

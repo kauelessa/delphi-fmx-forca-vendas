@@ -58,6 +58,8 @@ function NovoEspaco(AParent: TFmxObject; AAltura: Single): TLayout;
 /// Linha de lista: título, detalhe e um selo (situação) à direita; Tag recebe o id.
 function NovaLinha(AParent: TFmxObject; const ATitulo, ADetalhe, ASelo: string; ACorSelo: TAlphaColor;
   AId: Integer; AOnClick: TNotifyEvent): TRectangle;
+/// Link "← Voltar" no topo das telas com mais de um modo.
+function NovoVoltar(AParent: TFmxObject; AOnClick: TNotifyEvent; const ATexto: string = '← Voltar'): TLabel;
 function Moeda(AValor: Currency): string;
 /// Altura = o que está dentro (filhos alinhados no topo) + padding. Para cartões e corpos com rolagem.
 procedure AjustarAoConteudo(AControle: TControl);
@@ -273,6 +275,15 @@ begin
   LTextos.HitTest := False;
   NovoLabel(LTextos, ATitulo, 15, 0, True).HitTest := False;
   NovoLabel(LTextos, ADetalhe, 13, Paleta.TextoSecundario).HitTest := False;
+end;
+
+function NovoVoltar(AParent: TFmxObject; AOnClick: TNotifyEvent; const ATexto: string): TLabel;
+begin
+  Result := NovoLabel(AParent, ATexto, 15, Paleta.Primaria, True);
+  Result.HitTest := True;
+  Result.Cursor := crHandPoint;
+  Result.OnClick := AOnClick;
+  Result.Margins.Bottom := 8;
 end;
 
 type

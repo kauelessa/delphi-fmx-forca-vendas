@@ -50,12 +50,18 @@ type
     procedure IdDaUrl_Cliente;
     [Test]
     procedure IdDaUrl_Lixo;
+    [Test]
+    procedure PixelGlobal_CentroDoMundo;
+    [Test]
+    procedure PixelGlobal_SaoPaulo_TileDoOsm;
+    [Test]
+    procedure UrlTile_FormatoDoOsm;
   end;
 
 implementation
 
 uses
-  System.IOUtils, System.DateUtils, Infra.Migracao, Model.Sync, Model.Cliente, Model.Pedido, Model.Excecoes;
+  System.Types, System.IOUtils, System.DateUtils, Infra.Migracao, Model.Sync, Model.Cliente, Model.Pedido, Model.Excecoes;
 
 { TTestRelatorio }
 
@@ -229,6 +235,33 @@ var
 begin
   Assert.IsFalse(TMapa.IdDaUrl('https://unpkg.com/leaflet', LTipo, LId));
   Assert.IsFalse(TMapa.IdDaUrl('forcavendas://cliente/abc', LTipo, LId));
+end;
+
+procedure TTestMapa.PixelGlobal_CentroDoMundo;
+var
+  P: TPointF;
+begin
+  P := TMapa.PixelGlobal(0, 0, 1);
+  Assert.AreEqual(256.0, Double(P.X), 0.001);
+  Assert.AreEqual(256.0, Double(P.Y), 0.001);
+  P := TMapa.PixelGlobal(85.0511287798, -180, 0);
+  Assert.AreEqual(0.0, Double(P.X), 0.01);
+  Assert.AreEqual(0.0, Double(P.Y), 0.01);
+end;
+
+procedure TTestMapa.PixelGlobal_SaoPaulo_TileDoOsm;
+var
+  P: TPointF;
+begin
+  // tile 16/24278/37181 pela fórmula do wiki do OSM (asinh(tan(lat)))
+  P := TMapa.PixelGlobal(-23.5505, -46.6333, 16);
+  Assert.AreEqual(24278, Integer(Trunc(P.X / 256)));
+  Assert.AreEqual(37181, Integer(Trunc(P.Y / 256)));
+end;
+
+procedure TTestMapa.UrlTile_FormatoDoOsm;
+begin
+  Assert.AreEqual('https://tile.openstreetmap.org/16/24278/37181.png', TMapa.UrlTile(16, 24278, 37181));
 end;
 
 initialization

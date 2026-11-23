@@ -55,6 +55,10 @@ uses
   View.Clientes in 'src\Views\View.Clientes.pas',
   View.Produtos in 'src\Views\View.Produtos.pas',
   View.Visitas in 'src\Views\View.Visitas.pas',
+  Comp.Assinatura in 'src\Views\Componentes\Comp.Assinatura.pas',
+  Comp.MapaLocal in 'src\Views\Componentes\Comp.MapaLocal.pas',
+  View.Pedidos in 'src\Views\View.Pedidos.pas',
+  View.PedidoNovo in 'src\Views\View.PedidoNovo.pas',
   View.Principal in 'src\Views\View.Principal.pas' {frmPrincipal};
 
 {$R *.res}

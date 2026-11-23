@@ -88,6 +88,8 @@
         <DCCReference Include="Test.Relatorio.pas"/>
         <DCCReference Include="Test.PlataformaWindows.pas"/>
         <DCCReference Include="Test.Tema.pas"/>
+        <DCCReference Include="..\src\Views\Componentes\Comp.Assinatura.pas"/>
+        <DCCReference Include="Test.Assinatura.pas"/>
         <RcCompile Include="..\database\ForcaVendasBanco.rc">
             <Form>..\database\ForcaVendasBanco.res</Form>
         </RcCompile>

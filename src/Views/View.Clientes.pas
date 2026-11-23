@@ -43,6 +43,8 @@ type
     function Titulo: string; override;
     procedure Mostrar; override;
     procedure Atualizar; override;
+    /// Abre direto o cadastro (vindo do passo 1 do pedido).
+    procedure NovoCliente;
     property AoNovoPedido: TProc<TClienteEscolhido> read FAoNovoPedido write FAoNovoPedido;
     property AoCheckIn: TProc<TClienteEscolhido> read FAoCheckIn write FAoCheckIn;
   end;
@@ -84,15 +86,6 @@ begin
           FSeletor.Carregar;
       end);
   end;
-end;
-
-function NovoVoltar(AParent: TFmxObject; AOnClick: TNotifyEvent): TLabel;
-begin
-  Result := NovoLabel(AParent, '← Voltar', 15, Paleta.Primaria, True);
-  Result.HitTest := True;
-  Result.Cursor := crHandPoint;
-  Result.OnClick := AOnClick;
-  Result.Margins.Bottom := 8;
 end;
 
 procedure TTelaClientes.ModoLista;
@@ -225,6 +218,11 @@ end;
 procedure TTelaClientes.VoltarClick(Sender: TObject);
 begin
   Depois(procedure begin ModoLista; Mostrar; end);
+end;
+
+procedure TTelaClientes.NovoCliente;
+begin
+  ModoNovo;
 end;
 
 procedure TTelaClientes.NovoClick(Sender: TObject);

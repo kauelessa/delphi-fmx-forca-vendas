@@ -57,7 +57,9 @@ uses
   Test.Sincronizacao in 'Test.Sincronizacao.pas',
   Test.Relatorio in 'Test.Relatorio.pas',
   Test.PlataformaWindows in 'Test.PlataformaWindows.pas',
-  Test.Tema in 'Test.Tema.pas';
+  Test.Tema in 'Test.Tema.pas',
+  Comp.Assinatura in '..\src\Views\Componentes\Comp.Assinatura.pas',
+  Test.Assinatura in 'Test.Assinatura.pas';
 
 var
   LRunner: ITestRunner;

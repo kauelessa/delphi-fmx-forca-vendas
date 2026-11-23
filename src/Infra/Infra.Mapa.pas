@@ -12,7 +12,7 @@
 interface
 
 uses
-  Infra.Plataforma;
+  System.Types, Infra.Plataforma;
 
 type
   TMarcador = record
@@ -31,6 +31,9 @@ type
     class function Html(const AMarcadores: TArray<TMarcador>; const AAtual: TPosicao): string; static;
     /// 'forcavendas://cliente/12' → ('cliente', 12).
     class function IdDaUrl(const AUrl: string; out ATipo: string; out AId: Integer): Boolean; static;
+    /// Posição em pixels no mapa-múndi do OSM (Web Mercator, tiles de 256) no zoom AZoom.
+    class function PixelGlobal(ALatitude, ALongitude: Double; AZoom: Integer): TPointF; static;
+    class function UrlTile(AZoom, AX, AY: Integer): string; static;
   end;
 
 const
@@ -39,7 +42,7 @@ const
 implementation
 
 uses
-  System.SysUtils, System.JSON;
+  System.SysUtils, System.Math, System.JSON;
 
 const
   MODELO =
@@ -126,6 +129,21 @@ begin
   Result := (Length(LPartes) = 2) and TryStrToInt(LPartes[1], AId) and (AId > 0);
   if Result then
     ATipo := LPartes[0].ToLower;
+end;
+
+class function TMapa.PixelGlobal(ALatitude, ALongitude: Double; AZoom: Integer): TPointF;
+var
+  LTamanho, LSeno: Double;
+begin
+  LTamanho := 256 * Power(2, AZoom);
+  LSeno := Sin(DegToRad(EnsureRange(ALatitude, -85.0511287798, 85.0511287798)));
+  Result.X := (ALongitude + 180) / 360 * LTamanho;
+  Result.Y := (0.5 - Ln((1 + LSeno) / (1 - LSeno)) / (4 * Pi)) * LTamanho;
+end;
+
+class function TMapa.UrlTile(AZoom, AX, AY: Integer): string;
+begin
+  Result := Format('https://tile.openstreetmap.org/%d/%d/%d.png', [AZoom, AX, AY]);
 end;
 
 end.
