@@ -13,8 +13,22 @@ uses
   Model.Documento in '..\src\Models\Model.Documento.pas',
   Infra.Conexao in '..\src\Infra\Infra.Conexao.pas',
   Infra.Migracao in '..\src\Infra\Infra.Migracao.pas',
+  Model.Sync in '..\src\Models\Model.Sync.pas',
+  Model.Cliente in '..\src\Models\Model.Cliente.pas',
+  Model.Produto in '..\src\Models\Model.Produto.pas',
+  Model.Pedido in '..\src\Models\Model.Pedido.pas',
+  Model.Visita in '..\src\Models\Model.Visita.pas',
+  Model.Sessao in '..\src\Models\Model.Sessao.pas',
+  Repository.Parametros in '..\src\Repositories\Repository.Parametros.pas',
+  Repository.Cliente in '..\src\Repositories\Repository.Cliente.pas',
+  Repository.Produto in '..\src\Repositories\Repository.Produto.pas',
+  Repository.Pedido in '..\src\Repositories\Repository.Pedido.pas',
+  Repository.Visita in '..\src\Repositories\Repository.Visita.pas',
+  Repository.Sessao in '..\src\Repositories\Repository.Sessao.pas',
+  Repository.Config in '..\src\Repositories\Repository.Config.pas',
   Test.Documento in 'Test.Documento.pas',
-  Test.Migracao in 'Test.Migracao.pas';
+  Test.Migracao in 'Test.Migracao.pas',
+  Test.Repositorios in 'Test.Repositorios.pas';
 
 var
   LRunner: ITestRunner;
