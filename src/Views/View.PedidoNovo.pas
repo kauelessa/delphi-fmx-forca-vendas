@@ -79,24 +79,6 @@ uses
   System.Generics.Collections, Model.Produto, Model.Pedido, Model.CodigoLido,
   Model.Excecoes, Controller.App, View.Estilo;
 
-type
-  // três segmentos iguais; o TGridPanelLayout não divide por igual em tempo de execução
-  TBarraPassos = class(TLayout)
-  protected
-    procedure Resize; override;
-  end;
-
-procedure TBarraPassos.Resize;
-var
-  I: Integer;
-  W: Single;
-begin
-  inherited;
-  W := (Width - 8) / 3;
-  for I := 0 to ControlsCount - 1 do
-    Controls[I].SetBounds(I * (W + 4), 0, W, Height);
-end;
-
 const
   NOMES_PASSO: array[1..3] of string = ('Cliente', 'Itens', 'Conferir');
   MAX_PRODUTOS = 30;
@@ -161,12 +143,13 @@ end;
 
 procedure TTelaPedidoNovo.Cabecalho(APasso: Integer);
 var
-  LBarras: TBarraPassos;
+  LBarras: TFaixaIgual;
   I: Integer;
   LBarra: TRectangle;
 begin
   NovoLabel(FCorpo, Format('Passo %d de 3 · %s', [APasso, NOMES_PASSO[APasso]]), 13, Paleta.Primaria, True);
-  LBarras := TBarraPassos.Create(Self);
+  LBarras := TFaixaIgual.Create(Self);
+  LBarras.Espaco := 4;
   LBarras.Parent := FCorpo;
   NoFim(LBarras);
   LBarras.Align := TAlignLayout.Top;

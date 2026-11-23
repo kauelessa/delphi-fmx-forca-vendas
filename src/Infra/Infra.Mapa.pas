@@ -46,12 +46,15 @@ uses
 
 const
   MODELO =
-    '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    '<!DOCTYPE html><html><head><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">' +
     '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">' +
     '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>' +
     '<style>html,body,#mapa{height:100%;margin:0;padding:0}</style></head><body><div id="mapa"></div><script>' +
     'var marcadores = @MARCADORES@; var atual = @ATUAL@;' +
+    // sem internet o leaflet.js não chega: troca o mapa por um aviso
+    'if (!window.L) { document.body.innerHTML = "<p style=''font-family:sans-serif;color:#4b5563;' +
+    'text-align:center;margin-top:40%''>O mapa precisa de internet.</p>"; } else {' +
     'var mapa = L.map("mapa", {zoomControl: true});' +
     'L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, ' +
     '  attribution: "&copy; OpenStreetMap"}).addTo(mapa);' +
@@ -68,7 +71,7 @@ const
     'if (pontos.length > 1) { mapa.fitBounds(pontos, {padding: [30, 30]}); }' +
     'else if (pontos.length === 1) { mapa.setView(pontos[0], 15); }' +
     'else { mapa.setView([-23.5505, -46.6333], 11); }' +
-    '</script></body></html>';
+    '}</script></body></html>';
 
 class function TMarcador.Criar(const ATipo: string; AId: Integer; const ATitulo, ADetalhe: string;
   ALatitude, ALongitude: Double): TMarcador;

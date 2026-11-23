@@ -42,6 +42,8 @@ type
     function CriarTela(AArea: TArea): TTela;
     procedure Reajustar(ATela: TTela);
     procedure AtualizarSituacao;
+    procedure GavetaAbrindo(Sender: TObject);
+    procedure GavetaFechou(Sender: TObject);
   public
     /// Depois do login: monta o menu e abre o Início (online → já sincroniza).
     procedure Entrou(AOnline: Boolean);
@@ -64,7 +66,8 @@ implementation
 
 uses
   FMX.Platform, Infra.Tema, Controller.App, Service.Sincronizacao, View.Estilo, View.Sincronizar,
-  View.Configuracoes, View.EmBreve, View.SeletorCliente, View.Clientes, View.Produtos, View.Visitas, View.Pedidos, View.PedidoNovo;
+  View.Configuracoes, View.SeletorCliente, View.Clientes, View.Produtos, View.Visitas, View.Pedidos,
+  View.PedidoNovo, View.Inicio, View.Mapa, View.Relatorios;
 
 function SistemaEscuro: Boolean;
 var
@@ -135,6 +138,9 @@ begin
   FMenu.Width := 240;
   {$IFDEF ANDROID}
   FMenu.Mode := TMultiViewMode.Drawer;
+  // o mapa é uma janela nativa e ficaria por cima da gaveta
+  FMenu.OnStartShowing := GavetaAbrindo;
+  FMenu.OnHidden := GavetaFechou;
   {$ELSE}
   FMenu.Mode := TMultiViewMode.Panel;
   {$ENDIF}
@@ -208,6 +214,18 @@ begin
   FMenu.TargetControl := FArea;
 end;
 
+procedure TfrmPrincipal.GavetaAbrindo(Sender: TObject);
+begin
+  if FTelas[TArea.Mapa] <> nil then
+    TTelaMapa(FTelas[TArea.Mapa]).Encobrir(True);
+end;
+
+procedure TfrmPrincipal.GavetaFechou(Sender: TObject);
+begin
+  if FTelas[TArea.Mapa] <> nil then
+    TTelaMapa(FTelas[TArea.Mapa]).Encobrir(False);
+end;
+
 procedure TfrmPrincipal.AtualizarSituacao;
 begin
   if (FNomeVendedor = nil) or (App.Auth.Usuario = nil) then
@@ -272,6 +290,39 @@ end;
 function TfrmPrincipal.CriarTela(AArea: TArea): TTela;
 begin
   case AArea of
+    TArea.Inicio:
+      begin
+        Result := TTelaInicio.Create(Self);
+        TTelaInicio(Result).AoNovoPedido :=
+          procedure
+          begin
+            Abrir(TArea.PedidoNovo);
+          end;
+        TTelaInicio(Result).AoSincronizar :=
+          procedure
+          begin
+            Abrir(TArea.Sincronizar);
+            Sincronizar;
+          end;
+      end;
+    TArea.Mapa:
+      begin
+        Result := TTelaMapa.Create(Self);
+        TTelaMapa(Result).AoNovoPedido :=
+          procedure(ACliente: TClienteEscolhido)
+          begin
+            Abrir(TArea.PedidoNovo);
+            TTelaPedidoNovo(Tela(TArea.PedidoNovo)).ComCliente(ACliente);
+          end;
+        TTelaMapa(Result).AoAbrirPedido :=
+          procedure(AIdLocal: Integer)
+          begin
+            Abrir(TArea.Pedidos);
+            TTelaPedidos(Tela(TArea.Pedidos)).AbrirDetalhe(AIdLocal);
+          end;
+      end;
+    TArea.Relatorios:
+      Result := TTelaRelatorios.Create(Self);
     TArea.Clientes:
       begin
         Result := TTelaClientes.Create(Self);
@@ -341,7 +392,7 @@ begin
         TTelaConfiguracoes(Result).AoMudarTema := TemaMudou;
       end;
   else
-    Result := TTelaEmBreve.CriarPara(Self, NOMES_AREA[AArea]);
+    raise Exception.Create('Área sem tela: ' + NOMES_AREA[AArea]);
   end;
 end;
 

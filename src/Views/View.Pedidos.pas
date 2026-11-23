@@ -27,6 +27,8 @@ type
     function Titulo: string; override;
     procedure Mostrar; override;
     procedure Atualizar; override;
+    /// Vindo do mapa: abre direto o detalhe.
+    procedure AbrirDetalhe(AIdLocal: Integer);
     /// Chamado logo depois de gravar um pedido novo.
     procedure Gravado(AComLocal: Boolean);
     property AoNovo: TProc read FAoNovo write FAoNovo;
@@ -90,6 +92,11 @@ begin
     ModoLista
   else
     ModoDetalhe(FIdAberto);
+end;
+
+procedure TTelaPedidos.AbrirDetalhe(AIdLocal: Integer);
+begin
+  ModoDetalhe(AIdLocal);
 end;
 
 procedure TTelaPedidos.Gravado(AComLocal: Boolean);

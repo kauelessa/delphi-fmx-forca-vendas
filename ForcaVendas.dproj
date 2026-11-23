@@ -129,7 +129,6 @@
         <DCCReference Include="src\Controllers\Controller.App.pas"/>
         <DCCReference Include="src\Views\View.Estilo.pas"/>
         <DCCReference Include="src\Views\View.Tela.pas"/>
-        <DCCReference Include="src\Views\View.EmBreve.pas"/>
         <DCCReference Include="src\Views\View.LeitorCodigo.pas"/>
         <DCCReference Include="src\Views\View.Login.pas"/>
         <DCCReference Include="src\Views\View.Sincronizar.pas"/>
@@ -142,6 +141,9 @@
         <DCCReference Include="src\Views\Componentes\Comp.MapaLocal.pas"/>
         <DCCReference Include="src\Views\View.Pedidos.pas"/>
         <DCCReference Include="src\Views\View.PedidoNovo.pas"/>
+        <DCCReference Include="src\Views\View.Inicio.pas"/>
+        <DCCReference Include="src\Views\View.Mapa.pas"/>
+        <DCCReference Include="src\Views\View.Relatorios.pas"/>
         <DCCReference Include="src\Views\View.Principal.pas">
             <Form>frmPrincipal</Form>
             <FormType>fmx</FormType>

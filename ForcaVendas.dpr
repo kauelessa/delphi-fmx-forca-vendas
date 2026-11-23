@@ -46,7 +46,6 @@ uses
   Controller.App in 'src\Controllers\Controller.App.pas',
   View.Estilo in 'src\Views\View.Estilo.pas',
   View.Tela in 'src\Views\View.Tela.pas',
-  View.EmBreve in 'src\Views\View.EmBreve.pas',
   View.LeitorCodigo in 'src\Views\View.LeitorCodigo.pas',
   View.Login in 'src\Views\View.Login.pas',
   View.Sincronizar in 'src\Views\View.Sincronizar.pas',
@@ -59,6 +58,9 @@ uses
   Comp.MapaLocal in 'src\Views\Componentes\Comp.MapaLocal.pas',
   View.Pedidos in 'src\Views\View.Pedidos.pas',
   View.PedidoNovo in 'src\Views\View.PedidoNovo.pas',
+  View.Inicio in 'src\Views\View.Inicio.pas',
+  View.Mapa in 'src\Views\View.Mapa.pas',
+  View.Relatorios in 'src\Views\View.Relatorios.pas',
   View.Principal in 'src\Views\View.Principal.pas' {frmPrincipal};
 
 {$R *.res}

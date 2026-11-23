@@ -37,6 +37,19 @@ type
   TTipoBotao = (Primario, Secundario, Perigo);
   {$SCOPEDENUMS OFF}
 
+  /// Linha que divide a largura em partes iguais entre os filhos (botões lado a lado,
+  /// segmentos). O TGridPanelLayout não dividiu por igual em tempo de execução.
+  TFaixaIgual = class(TLayout)
+  private
+    FEspaco: Single;
+  protected
+    procedure Resize; override;
+    procedure DoAddObject(const AObject: TFmxObject); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    property Espaco: Single read FEspaco write FEspaco;
+  end;
+
 var
   Paleta: TPaleta;
   TemaAtual: TTema;
@@ -106,6 +119,37 @@ begin
     Paleta.ErroClaro := $FFFFEBEE;
     Paleta.Menu := $FF263238;
     Paleta.MenuTexto := TAlphaColors.White;
+  end;
+end;
+
+{ TFaixaIgual }
+
+constructor TFaixaIgual.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  FEspaco := 8;
+end;
+
+procedure TFaixaIgual.DoAddObject(const AObject: TFmxObject);
+begin
+  inherited;
+  Resize;
+end;
+
+procedure TFaixaIgual.Resize;
+var
+  I: Integer;
+  W: Single;
+begin
+  inherited;
+  if ControlsCount = 0 then
+    Exit;
+  W := (Width - FEspaco * (ControlsCount - 1)) / ControlsCount;
+  for I := 0 to ControlsCount - 1 do
+  begin
+    Controls[I].Align := TAlignLayout.None;
+    Controls[I].Margins.Rect := TRectF.Empty;
+    Controls[I].SetBounds(I * (W + FEspaco), 0, W, Height);
   end;
 end;
 

@@ -51,6 +51,8 @@ type
     [Test]
     procedure IdDaUrl_Lixo;
     [Test]
+    procedure Html_SemLeaflet_AvisaQuePrecisaDeInternet;
+    [Test]
     procedure PixelGlobal_CentroDoMundo;
     [Test]
     procedure PixelGlobal_SaoPaulo_TileDoOsm;
@@ -235,6 +237,18 @@ var
 begin
   Assert.IsFalse(TMapa.IdDaUrl('https://unpkg.com/leaflet', LTipo, LId));
   Assert.IsFalse(TMapa.IdDaUrl('forcavendas://cliente/abc', LTipo, LId));
+end;
+
+procedure TTestMapa.Html_SemLeaflet_AvisaQuePrecisaDeInternet;
+var
+  LHtml: string;
+begin
+  LHtml := TMapa.Html([], TPosicao.Invalida);
+  // sem internet o leaflet.js não carrega: a página troca o mapa pelo aviso
+  Assert.Contains(LHtml, 'O mapa precisa de internet.');
+  Assert.Contains(LHtml, 'window.L');
+  // o TWebBrowser do Windows sem WebView2 usa o motor do IE: modo mais novo
+  Assert.Contains(LHtml, 'IE=edge');
 end;
 
 procedure TTestMapa.PixelGlobal_CentroDoMundo;
