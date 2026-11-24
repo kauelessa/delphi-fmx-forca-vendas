@@ -74,6 +74,14 @@
             </intent-filter>
         </activity>
 <%activity%>
+        <!--
+             Activity do TBiometricAuth do FMX. A IDE só a inclui quando o componente está num
+             form; aqui ele é criado em código (Infra.Plataforma.Android), então vai declarada.
+        -->
+        <activity
+            android:name="com.embarcadero.firemonkey.biometricauth.BiometricFragmentActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 <%receivers%>
     </application>
 </manifest>

@@ -164,10 +164,12 @@ begin
     FEdDe.Parent := LFaixa;
     FEdDe.Date := FDe;
     FEdDe.OnChange := DataMudou;
+    CorDoCampo(FEdDe);
     FEdAte := TDateEdit.Create(LFaixa);
     FEdAte.Parent := LFaixa;
     FEdAte.Date := FAte;
     FEdAte.OnChange := DataMudou;
+    CorDoCampo(FEdAte);
   end;
 
   NovoLabel(FCorpo, 'Gerar com', 15, 0, True).Margins.Top := 10;

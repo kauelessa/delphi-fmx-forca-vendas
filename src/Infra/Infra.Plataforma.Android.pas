@@ -3,13 +3,15 @@
 {
   Plataforma no Android.
 
-  Cofre do refresh token: par RSA 2048 no Android Keystore (alias forcavendas_refresh).
-  - Cifrar usa a chave PÚBLICA e não pede nada ao usuário: a API troca o refresh a cada
-    renovação e o novo precisa ser guardado na hora, no meio do uso.
-  - Decifrar usa a chave PRIVADA, que só funciona nos 10 s seguintes a uma biometria
-    forte (setUserAuthenticationRequired + validade) e é invalidada se uma digital nova
-    for cadastrada no aparelho (setInvalidatedByBiometricEnrollment). Aí o app volta
-    para a senha.
+  Cofre do refresh token: par RSA 2048 no Android Keystore (alias forcavendas_refresh_v2).
+  - Cifrar usa a chave PÚBLICA: a API troca o refresh a cada renovação e o novo precisa
+    ser guardado na hora, no meio do uso.
+  - Decifrar usa a chave PRIVADA, só depois de uma biometria forte confirmada no diálogo
+    do FMX (a porta do app). A chave NÃO exige autenticação do usuário no Keystore: o
+    TBiometricAuth do FMX autentica sem CryptoObject e o token dele não vale para uma
+    chave com setUserAuthenticationRequired (KEY_USER_NOT_AUTHENTICATED, visto num Xiaomi
+    com Android 15). Exigir a digital na própria chave pede BiometricPrompt com
+    CryptoObject por JNI (TODO).
   A chave nunca sai do hardware do aparelho; o banco só tem o texto cifrado.
 
   O resto: biometria pelo TBiometricAuth do FMX, PDF e rota por Intent (o PDF passa
@@ -39,9 +41,9 @@ uses
   Infra.Localizacao, Infra.Android.Keystore;
 
 const
-  ALIAS = 'forcavendas_refresh';
+  ALIAS = 'forcavendas_refresh_v2';
+  ALIAS_ANTIGO = 'forcavendas_refresh'; // exigia digital na chave (não funcionou); apagado ao esquecer
   TRANSFORMACAO = 'RSA/ECB/OAEPWithSHA-256AndMGF1Padding';
-  VALIDADE_SEGUNDOS = 10;
 
 type
   TCofreKeystore = class(TInterfacedObject, ICofreSegredos)
@@ -148,12 +150,7 @@ begin
   LBuilder := TJFVKeyGenParameterSpec_Builder.JavaClass.init(StringToJString(ALIAS), PURPOSE_ENCRYPT or PURPOSE_DECRYPT)
     .setDigests(ListaJava('SHA-256'))
     .setEncryptionPaddings(ListaJava('OAEPPadding'))
-    .setUserAuthenticationRequired(True)
-    .setInvalidatedByBiometricEnrollment(True);
-  if TOSVersion.Check(11) then
-    LBuilder := LBuilder.setUserAuthenticationParameters(VALIDADE_SEGUNDOS, AUTH_BIOMETRIC_STRONG)
-  else
-    LBuilder := LBuilder.setUserAuthenticationValidityDurationSeconds(VALIDADE_SEGUNDOS);
+    .setUserAuthenticationRequired(False);
   LGerador := TJFVKeyPairGenerator.JavaClass.getInstance(StringToJString('RSA'), StringToJString('AndroidKeyStore'));
   LGerador.initialize(LBuilder.build);
   LGerador.generateKeyPair;
@@ -243,6 +240,8 @@ begin
   LKeystore := Keystore;
   if LKeystore.containsAlias(StringToJString(ALIAS)) then
     LKeystore.deleteEntry(StringToJString(ALIAS));
+  if LKeystore.containsAlias(StringToJString(ALIAS_ANTIGO)) then
+    LKeystore.deleteEntry(StringToJString(ALIAS_ANTIGO));
 end;
 
 { TBiometriaAndroid }

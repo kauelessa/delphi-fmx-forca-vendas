@@ -67,6 +67,8 @@ function NovoBotao(AParent: TFmxObject; const ATexto: string; AOnClick: TNotifyE
 procedure HabilitarBotao(ABotao: TRectangle; AHabilitado: Boolean);
 function NovoCampo(AParent: TFmxObject; const ARotulo: string; const ADica: string = ''): TEdit;
 function NovaBusca(AParent: TFmxObject; const ADica: string; AOnChange: TNotifyEvent): TEdit;
+/// Cor do texto digitado: no Android o campo não tem fundo próprio (fica sobre o cartão).
+procedure CorDoCampo(ACampo: TControl);
 function NovoEspaco(AParent: TFmxObject; AAltura: Single): TLayout;
 /// Linha de lista: título, detalhe e um selo (situação) à direita; Tag recebe o id.
 function NovaLinha(AParent: TFmxObject; const ATitulo, ADetalhe, ASelo: string; ACorSelo: TAlphaColor;
@@ -259,6 +261,22 @@ begin
     ABotao.Opacity := 0.5;
 end;
 
+procedure CorDoCampo(ACampo: TControl);
+{$IFDEF ANDROID}
+var
+  LTexto: ITextSettings;
+{$ENDIF}
+begin
+  // no Windows o campo é branco e o texto padrão (escuro) já serve
+  {$IFDEF ANDROID}
+  if Supports(ACampo, ITextSettings, LTexto) then
+  begin
+    LTexto.StyledSettings := LTexto.StyledSettings - [TStyledSetting.FontColor];
+    LTexto.TextSettings.FontColor := Paleta.Texto;
+  end;
+  {$ENDIF}
+end;
+
 function NovoCampo(AParent: TFmxObject; const ARotulo, ADica: string): TEdit;
 begin
   NovoLabel(AParent, ARotulo, 13, Paleta.TextoSecundario).Margins.Top := 6;
@@ -269,6 +287,7 @@ begin
   Result.Height := 40;
   Result.TextPrompt := ADica;
   Result.Margins.Rect := TRectF.Create(0, 2, 0, 6);
+  CorDoCampo(Result);
 end;
 
 function NovaBusca(AParent: TFmxObject; const ADica: string; AOnChange: TNotifyEvent): TEdit;
@@ -281,6 +300,7 @@ begin
   Result.TextPrompt := ADica;
   Result.Margins.Rect := TRectF.Create(0, 0, 0, 10);
   Result.OnChangeTracking := AOnChange;
+  CorDoCampo(Result);
 end;
 
 function NovoEspaco(AParent: TFmxObject; AAltura: Single): TLayout;
