@@ -452,7 +452,8 @@ begin
   App.ObterPosicao(
     procedure(APosicao: TPosicao)
     begin
-      if FPasso = 3 then
+      // leitura que falhou não apaga uma posição boa que já está no mapa
+      if (FPasso = 3) and (APosicao.Valida or not App.UltimaPosicao.Valida) then
         MostrarLocal(APosicao);
     end);
 

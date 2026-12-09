@@ -171,12 +171,20 @@ procedure TTelaLogin.SalvarServidorClick(Sender: TObject);
 begin
   try
     App.DefinirUrlApi(FServidor.Text);
-    ModoSenha;
-    Avisar('Servidor alterado.');
   except
     on E: Exception do
+    begin
       Avisar(E.Message, True);
+      Exit;
+    end;
   end;
+  // refazer o cartão libera este botão: só depois que o clique terminar
+  Depois(
+    procedure
+    begin
+      ModoSenha;
+      Avisar('Servidor alterado.');
+    end);
 end;
 
 procedure TTelaLogin.ModoBiometria;
@@ -287,10 +295,14 @@ begin
   // guarda o que foi digitado antes de remontar o cartão
   LLogin := FUsuario.Text;
   LSenha := FSenha.Text;
-  ModoSenha;
-  FUsuario.Text := LLogin;
-  FSenha.Text := LSenha;
-  EntrarClick(nil);
+  Depois(
+    procedure
+    begin
+      ModoSenha;
+      FUsuario.Text := LLogin;
+      FSenha.Text := LSenha;
+      EntrarClick(nil);
+    end);
 end;
 
 procedure TTelaLogin.BiometriaClick(Sender: TObject);
@@ -317,14 +329,23 @@ end;
 
 procedure TTelaLogin.UsarSenhaClick(Sender: TObject);
 begin
-  ModoSenha;
+  // ModoSenha refaz o cartão e libera o botão que acabou de ser clicado: ao fim do clique
+  Depois(
+    procedure
+    begin
+      ModoSenha;
+    end);
 end;
 
 procedure TTelaLogin.TrocarUsuarioClick(Sender: TObject);
 begin
-  ModoSenha;
-  FUsuario.Text := '';
-  FUsuario.SetFocus;
+  Depois(
+    procedure
+    begin
+      ModoSenha;
+      FUsuario.Text := '';
+      FUsuario.SetFocus;
+    end);
 end;
 
 end.

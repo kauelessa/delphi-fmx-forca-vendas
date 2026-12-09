@@ -9,11 +9,22 @@ uses
   System.SysUtils, System.Sensors, System.Sensors.Components, Infra.Plataforma;
 
 type
+  /// Última posição válida e quando foi lida. O sensor só avisa quando chega posição nova;
+  /// com o celular parado, a leitura seguinte nunca vem: a anterior (recente) serve.
+  TUltimaPosicao = record
+    Posicao: TPosicao;
+    LidaEm: TDateTime;
+    /// Posição inválida não apaga a válida.
+    procedure Guardar(const APosicao: TPosicao; AAgora: TDateTime);
+    function Vigente(AAgora: TDateTime; AIdadeMaxSegundos: Integer): Boolean;
+  end;
+
   TLocalizacaoSensor = class(TInterfacedObject, ILocalizacao)
   private
     FSensor: TLocationSensor;
     FCallback: TProc<TPosicao>;
     FPedido: Integer; // cada Obter tem um número; resposta de pedido antigo é ignorada
+    FUltima: TUltimaPosicao;
     procedure Ligar;
     procedure Responder(APedido: Integer; const APosicao: TPosicao);
     procedure LocalMudou(Sender: TObject; const AAnterior, ANova: TLocationCoord2D);
@@ -26,14 +37,37 @@ type
 implementation
 
 uses
-  System.Classes, System.Math, System.SyncObjs
+  System.Classes, System.Math, System.SyncObjs, System.DateUtils
   {$IFDEF ANDROID}, System.Types, System.Permissions{$ENDIF};
+
+const
+  // posição lida há mais que isto não serve para gravar um pedido (o vendedor pode ter andado)
+  IDADE_MAXIMA_SEGUNDOS = 120;
+
+{ TUltimaPosicao }
+
+procedure TUltimaPosicao.Guardar(const APosicao: TPosicao; AAgora: TDateTime);
+begin
+  if not APosicao.Valida then
+    Exit;
+  Posicao := APosicao;
+  LidaEm := AAgora;
+end;
+
+function TUltimaPosicao.Vigente(AAgora: TDateTime; AIdadeMaxSegundos: Integer): Boolean;
+begin
+  Result := Posicao.Valida and (SecondsBetween(AAgora, LidaEm) <= AIdadeMaxSegundos);
+end;
+
+{ TLocalizacaoSensor }
 
 constructor TLocalizacaoSensor.Create;
 begin
   inherited Create;
   FSensor := TLocationSensor.Create(nil);
-  FSensor.Accuracy := 10;
+  // 10 m pede GPS de satélite, que dentro de casa não responde; 100 m deixa o Android
+  // usar rede + GPS e já basta para "perto do cliente"
+  FSensor.Accuracy := 100;
   FSensor.OnLocationChanged := LocalMudou;
 end;
 
@@ -53,7 +87,13 @@ begin
   LCallback := FCallback;
   FCallback := nil;
   FSensor.Active := False; // GPS ligado gasta bateria
-  LCallback(APosicao);
+  FUltima.Guardar(APosicao, Now);
+  if APosicao.Valida then
+    LCallback(APosicao)
+  else if FUltima.Vigente(Now, IDADE_MAXIMA_SEGUNDOS) then
+    LCallback(FUltima.Posicao) // o sensor não avisou de novo (parado) ou demorou: a anterior serve
+  else
+    LCallback(APosicao);
 end;
 
 procedure TLocalizacaoSensor.LocalMudou(Sender: TObject; const AAnterior, ANova: TLocationCoord2D);

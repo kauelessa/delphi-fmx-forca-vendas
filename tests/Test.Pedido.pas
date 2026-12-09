@@ -51,6 +51,12 @@ type
     [Test]
     procedure CodigoLido_Lixo;
     [Test]
+    procedure CodigoLido_EanComDigitoVerificadorErrado_Invalido;
+    [Test]
+    procedure CodigoLido_Ean8Valido;
+    [Test]
+    procedure CodigoLido_EansDoCatalogo_Validos;
+    [Test]
     procedure ClienteNovo_DocumentoInvalido_Recusa;
     [Test]
     procedure ClienteNovo_GravaPendenteComUuidELocal;
@@ -376,6 +382,26 @@ begin
   Assert.IsFalse(TCodigoLido.Interpretar('https://exemplo.com').Valido);
   Assert.IsFalse(TCodigoLido.Interpretar('produto:abc').Valido);
   Assert.IsFalse(TCodigoLido.Interpretar('').Valido);
+end;
+
+procedure TTestPedido.CodigoLido_EanComDigitoVerificadorErrado_Invalido;
+begin
+  // leitura ruim da câmera (um dígito trocado) não pode virar produto nem busca
+  Assert.IsFalse(TCodigoLido.Interpretar('7891000000015').Valido);
+  Assert.IsFalse(TCodigoLido.Interpretar('7891000000114').Valido);
+end;
+
+procedure TTestPedido.CodigoLido_Ean8Valido;
+begin
+  Assert.IsTrue(TCodigoLido.Interpretar('96385074').Valido);
+  Assert.IsFalse(TCodigoLido.Interpretar('96385075').Valido);
+end;
+
+procedure TTestPedido.CodigoLido_EansDoCatalogo_Validos;
+begin
+  Assert.IsTrue(TCodigoLido.Interpretar('7891000000014').Valido);
+  Assert.IsTrue(TCodigoLido.Interpretar('7891000000021').Valido);
+  Assert.IsTrue(TCodigoLido.Interpretar('7891000000038').Valido);
 end;
 
 procedure TTestPedido.ClienteNovo_DocumentoInvalido_Recusa;
