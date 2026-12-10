@@ -1,6 +1,6 @@
 # delphi-fmx-forca-vendas
 
-App **FireMonkey** de força de vendas para o vendedor externo, rodando no **Windows e no Android** com a mesma base de código. Trabalha **offline** com SQLite, sincroniza com a [delphi-horse-api](https://github.com/kauelessa/delphi-horse-api) e usa GPS, câmera (código de barras e QR), biometria, mapa interativo, assinatura do cliente e relatórios em PDF (Fortes Report ou FastReport, à escolha do vendedor).
+App **FireMonkey** de força de vendas para o vendedor externo, rodando no **Windows e no Android** com a mesma base de código. Trabalha **offline** com SQLite, sincroniza com a [delphi-horse-api](https://github.com/kauelessa/delphi-horse-api) e usa GPS, câmera (código de barras e QR), biometria, mapa interativo, assinatura do cliente e relatórios em PDF gerados pela API (Fortes Report ou FastReport, à escolha do vendedor).
 
 > Faz parte do meu portfólio. Os dados dos exemplos são fictícios.
 
@@ -35,7 +35,7 @@ Ciclo completo: o vendedor grava o pedido no app → a sincronização envia par
 | **Pedidos** | Situação de cada um (Pendente de envio, Enviado, Recusado, Faturado com a NF-e, Cancelado). Pendente e recusado podem ser alterados e reenviados. |
 | **Mapa** | Leaflet + OpenStreetMap: clientes, pedidos ou visitas; tocar no marcador abre o cartão (distância, **Novo pedido**, **Rota** no app de mapas). |
 | **Visitas** | Check-in de visita sem venda (motivo, observação e local gravado sozinho). |
-| **Relatórios** | Pedidos do período, espelho de um pedido, vendas por produto e visitas, em **PDF**. Abrir e compartilhar. |
+| **Relatórios** | Pedidos do período, espelho de um pedido, vendas por produto e visitas, em **PDF** gerado na API (precisa de conexão). Abrir e compartilhar. |
 | **Sincronizar** | Envia o que está pendente, recebe o que mudou na API e mostra o motivo dos recusados. |
 | **Configurações** | Servidor, motor de relatório padrão, tema (sistema, claro ou escuro) e biometria. |
 
@@ -47,13 +47,19 @@ Ciclo completo: o vendedor grava o pedido no app → a sincronização envia par
 |:-:|:-:|:-:|
 | <img src="docs/screenshots/android-login.png" width="240"> | <img src="docs/screenshots/android-menu.png" width="240"> | <img src="docs/screenshots/android-inicio-escuro.png" width="240"> |
 
-| Pedido (conferir, com GPS) | Pedidos (offline) | Mapa |
+| Pedido (conferir, com GPS) | Pedidos (um pendente de envio) | Mapa |
 |:-:|:-:|:-:|
 | <img src="docs/screenshots/android-pedido-conferir.png" width="240"> | <img src="docs/screenshots/android-pedidos-pendente.png" width="240"> | <img src="docs/screenshots/android-mapa.png" width="240"> |
 
-| Relatórios | PDF gerado | Tema claro |
+| Relatórios | PDF gerado | Início (tema claro) |
 |:-:|:-:|:-:|
 | <img src="docs/screenshots/android-relatorios.png" width="240"> | <img src="docs/screenshots/android-relatorio-pdf.png" width="240"> | <img src="docs/screenshots/android-inicio-claro.png" width="240"> |
+
+| Configurações (tema claro) |
+|:-:|
+| <img src="docs/screenshots/android-configuracoes-claro.png" width="240"> |
+
+No print do pedido, o mapa do local foi desfocado por privacidade.
 
 Os esboços aprovados das telas estão em [`docs/esbocos`](docs/esbocos).
 
@@ -61,10 +67,11 @@ Os esboços aprovados das telas estão em [`docs/esbocos`](docs/esbocos).
 
 | Item | Versão / Ferramenta |
 |---|---|
-| Linguagem | Delphi 13 (Object Pascal) — FireMonkey (sem `.fmx` por tela: as telas são montadas em código sobre uma base `TTela`) |
+| Linguagem | Delphi 13 (Object Pascal) — FireMonkey (só o form principal tem `.fmx`: as telas são montadas em código sobre uma base `TTela`) |
 | Plataformas | Windows (Win64) e Android (Android64, a partir do Android 9 — `minSdk 28`) |
 | Banco local | SQLite via FireDAC |
 | API | [delphi-horse-api](https://github.com/kauelessa/delphi-horse-api) (REST, JWT com refresh) |
+| Relatórios | PDF gerado na API com Fortes Report ou FastReport (o FastReport é opcional na compilação da API) |
 | Gráfico | TeeChart (FMXTee) |
 | Código de barras / QR | [ZXing.Delphi](https://github.com/Spelt/ZXing.Delphi) (em `lib/ZXing.Delphi`) |
 | Mapa | Leaflet 1.9.4 + OpenStreetMap num `TWebBrowser` |
@@ -80,7 +87,8 @@ Suba a [delphi-horse-api](https://github.com/kauelessa/delphi-horse-api) (porta 
 
 1. Abra `ForcaVendas.dproj` no RAD Studio 13, escolha **Windows 64-bit** e rode (F9).
 2. Na tela de login, o servidor padrão é `http://localhost:9000` (mude pelo link "Servidor" se for outro).
-3. O banco SQLite é criado e atualizado sozinho na primeira abertura.
+3. O banco SQLite é criado sozinho na primeira abertura e atualizado nas seguintes.
+4. *(Opcional)* Para o mapa usar o motor do Edge, deixe o `WebView2Loader.dll` ao lado do executável. Sem ele, o mapa usa o motor do Internet Explorer.
 
 ### 3. No Android
 
@@ -117,7 +125,7 @@ lib/ZXing.Delphi leitor de código de barras e QR
 ### Sincronização (offline-first)
 
 - Todo registro criado no aparelho nasce com um **UUID** e fica `PENDENTE`; a API usa o UUID para não duplicar um reenvio.
-- Situações: `PENDENTE` → `ENVIADO` / `RECUSADO` → `SINCRONIZADO`. A API recusa com motivo, e o app mostra o motivo.
+- Situações: pedidos e visitas vão de `PENDENTE` para `ENVIADO`; clientes, de `PENDENTE` para `SINCRONIZADO` (a mesma situação dos cadastros que vêm da API). O que a API não aceita fica `RECUSADO`, e o app mostra o motivo.
 - Recebimento incremental (`?desde=`): a marca só é gravada depois que **todas** as páginas chegam.
 - **Servidor vence** nos cadastros; um pedido local pendente ou recusado **nunca** é sobrescrito.
 - Renovação do token automática (uma vez por chamada que dá 401) e a renovação feita na sincronização é guardada na thread da tela.
@@ -127,7 +135,7 @@ lib/ZXing.Delphi leitor de código de barras e QR
 
 - **Senha offline**: PBKDF2-HMAC-SHA256, 100 mil iterações e sal de 16 bytes. A senha **não fica na memória** depois do login.
 - **Refresh token** guardado cifrado: **DPAPI** no Windows e **RSA no Android Keystore** (OAEP/SHA-256) no Android. A chave nunca sai do aparelho; o banco só tem o texto cifrado.
-- **Biometria** (Android): o `TBiometricAuth` do FMX pede digital forte antes de decifrar. Só o dono do aparelho entra sem senha.
+- **Biometria** (Android): o `TBiometricAuth` do FMX pede digital forte antes de decifrar. Só quem tem a digital cadastrada no aparelho entra sem senha.
   - *Limitação conhecida*: o componente do FMX autentica **sem `CryptoObject`**, então a chave do Keystore não exige a digital por si mesma (a digital é a porta do app). Amarrar a chave à digital pede o `BiometricPrompt` com `CryptoObject` por JNI — está no roadmap.
 - Todo SQL é **parametrizado**. Nenhuma credencial no código ou no repositório.
 - O leitor só aceita **EAN/UPC com dígito verificador correto**; leitura ruim da câmera é descartada.
@@ -180,3 +188,4 @@ tests\ForcaVendasTests.dproj   →   compile em Win64 e execute o .exe
 ## 👤 Autor
 
 **Kauê Lessa** — Desenvolvedor Delphi Sênior
+[GitHub](https://github.com/kauelessa)
