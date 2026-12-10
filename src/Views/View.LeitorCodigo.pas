@@ -23,6 +23,7 @@ type
     FLendo: Integer;
     FQuadros: Integer; // quadros recebidos desde que a câmera foi ligada (0 = câmera muda)
     FTerminou: Boolean;
+    FCodigoFinal: string; // o que o Terminar quer devolver; vazio quando o form é fechado de outro jeito
     FTentativa: Integer;
     // TTimer em vez de TThread.ForceQueue com atraso: o ForceQueue só roda quando alguma coisa
     // acorda a thread principal, e com a câmera muda (tela parada) isso nunca acontecia
@@ -33,6 +34,7 @@ type
     procedure QuadroPronto(Sender: TObject; const ATime: TMediaTime);
     procedure CancelarClick(Sender: TObject);
     procedure Terminar(const ACodigo: string);
+    procedure Encerrar(const ACodigo: string);
     procedure Ligar;
     procedure VerificarTimer(Sender: TObject);
     procedure ReligarTimer(Sender: TObject);
@@ -122,6 +124,9 @@ var
 procedure TfrmLeitorCodigo.FecharForm(Sender: TObject; var Action: TCloseAction);
 begin
   Action := TCloseAction.caHide; // o form fica para a próxima leitura
+  // vale para todo jeito de fechar, inclusive o botão Voltar do Android (que antes deixava a
+  // câmera ligada em segundo plano e o pedido de leitura sem resposta)
+  Encerrar(FCodigoFinal);
 end;
 
 function TfrmLeitorCodigo.NovoTimer(AIntervaloMs: Integer; AEvento: TNotifyEvent): TTimer;
@@ -136,6 +141,7 @@ procedure TfrmLeitorCodigo.Abrir(const ACallback: TProc<string>);
 begin
   FCallback := ACallback;
   FTerminou := False;
+  FCodigoFinal := '';
   FTentativa := 0;
   FTmParar.Enabled := False; // uma parada pendente da leitura anterior não pode desligar esta
   FAviso.Text := 'Aponte para o código de barras ou QR';
@@ -278,6 +284,14 @@ begin
 end;
 
 procedure TfrmLeitorCodigo.Terminar(const ACodigo: string);
+begin
+  if FTerminou then
+    Exit;
+  FCodigoFinal := ACodigo;
+  Close; // FecharForm faz o resto
+end;
+
+procedure TfrmLeitorCodigo.Encerrar(const ACodigo: string);
 var
   LCallback: TProc<string>;
 begin
@@ -286,7 +300,6 @@ begin
   FTerminou := True;
   LCallback := FCallback;
   FCallback := nil;
-  Close;
   // a câmera é desligada depois: um quadro que já estava esperando a thread principal
   // termina agora que ela ficou livre
   FTmVerificar.Enabled := False;
