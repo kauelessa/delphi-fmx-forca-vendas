@@ -16,7 +16,7 @@ App **FireMonkey** de força de vendas para o vendedor externo, rodando no **Win
 ## Interface (UI)
 
 - Componentes FMX padrão, TeeChart (FMXTee) e ZXing.Delphi (`lib/`). Nada de DevExpress (é VCL).
-- Navegação por `TMultiView` (gaveta no Android, painel fixo no Windows); temas claro e escuro por StyleBook.
+- Navegação por `TMultiView` (gaveta no Android, painel fixo no Windows); temas claro e escuro pela paleta própria de `View.Estilo`.
 - Recurso só do Android (biometria, câmera) some da tela no Windows, sempre com caminho equivalente (senha, digitar o código).
 - Nenhuma chamada à API na thread da tela: `ExecutarAsync` (`Infra.Async`).
 - Esboços aprovados em `docs/esbocos/`.
@@ -24,7 +24,7 @@ App **FireMonkey** de força de vendas para o vendedor externo, rodando no **Win
 ## Segurança (obrigatório)
 
 - **Nunca** guardar a senha no aparelho: só hash PBKDF2-HMAC-SHA256 (sal de 16 bytes, 100 000 iterações) para o login offline.
-- Refresh token só cifrado: Android Keystore (par RSA; decifrar exige biometria forte), Windows DPAPI.
+- Refresh token só cifrado: Android Keystore (par RSA; o app pede biometria forte antes de decifrar, mas a chave em si não exige a digital), Windows DPAPI.
 - Nunca versionar credenciais, chaves, CNPJ/IE ou dados reais. Dados de exemplo sempre fictícios.
 - Todo registro criado no app tem `UUID`: reenvio nunca duplica, e nada sai do SQLite antes de a API confirmar.
 
@@ -38,8 +38,8 @@ App **FireMonkey** de força de vendas para o vendedor externo, rodando no **Win
 
 Camadas, em `src/`:
 
-- `Views/` — forms e frames FMX. Apenas interface: sem SQL e sem HTTP.
-- `Controllers/` — recebem ações das telas e chamam os Services.
+- `Views/` — telas montadas em código sobre `TTela` (só `View.Principal` tem `.fmx`). Apenas interface: sem SQL e sem HTTP.
+- `Controllers/` — `Controller.App`: ponto único que monta banco, API e serviços; as telas usam os Services por ele.
 - `Services/` — regras do app: pedido, sincronização, autenticação, relatórios.
 - `Repositories/` — único lugar com SQL/FireDAC. Sempre parâmetros.
 - `Models/` — entidades e DTOs.
