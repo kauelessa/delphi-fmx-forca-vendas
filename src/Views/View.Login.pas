@@ -24,6 +24,9 @@ type
     FMensagem: TLabel;
     FBotaoEntrar: TRectangle;
     FOcupado: Boolean;
+    // o que foi digitado: a tela "Sem conexão" libera os edits, e os botões dela ainda precisam disto
+    FLoginDigitado: string;
+    FSenhaDigitada: string;
     FAoEntrar: TProc<Boolean>;
     procedure ModoSenha(const AMensagem: string = '');
     procedure ModoBiometria;
@@ -117,6 +120,7 @@ var
   LLinha: TLayout;
   LLink: TLabel;
 begin
+  FSenhaDigitada := ''; // a senha não fica na memória além da tela "Sem conexão"
   Limpar(FCartao);
   FBotaoEntrar := nil;
   FUsuario := NovoCampo(FCartao, 'Usuário', 'o mesmo da API');
@@ -191,6 +195,7 @@ procedure TTelaLogin.ModoBiometria;
 var
   LSessao: TSessaoLocal;
 begin
+  FSenhaDigitada := '';
   Limpar(FCartao);
   FBotaoEntrar := nil;
   LSessao := App.Auth.UltimoUsuario;
@@ -211,7 +216,12 @@ end;
 procedure TTelaLogin.ModoSemConexao;
 begin
   Limpar(FCartao);
+  // os controles do modo senha foram liberados: sem isto os ponteiros ficam soltos
   FBotaoEntrar := nil;
+  FUsuario := nil;
+  FSenha := nil;
+  FBiometria := nil;
+  FServidor := nil;
   NovoLabel(FCartao, 'Sem conexão', 20, Paleta.Alerta, True);
   NovoLabel(FCartao, 'A API não respondeu. Você pode entrar com os dados do último acesso e trabalhar ' +
     'offline; os pedidos ficam guardados no aparelho.', 14, Paleta.TextoSecundario);
@@ -225,6 +235,7 @@ end;
 
 procedure TTelaLogin.Entrou(AOnline: Boolean);
 begin
+  FSenhaDigitada := '';
   Ocupado(False);
   if Assigned(FAoEntrar) then
     FAoEntrar(AOnline);
@@ -244,6 +255,8 @@ begin
     Mensagem('Informe usuário e senha.');
     Exit;
   end;
+  FLoginDigitado := LLogin;
+  FSenhaDigitada := LSenha;
   LBiometria := (FBiometria <> nil) and FBiometria.IsChecked;
   Ocupado(True, 'Entrando...');
   ExecutarAsync(
@@ -269,10 +282,10 @@ procedure TTelaLogin.OfflineClick(Sender: TObject);
 var
   LLogin, LSenha: string;
 begin
-  if (FUsuario = nil) or (FSenha = nil) then
+  LLogin := FLoginDigitado;
+  LSenha := FSenhaDigitada;
+  if (LLogin = '') or (LSenha = '') then
     Exit;
-  LLogin := FUsuario.Text.Trim;
-  LSenha := FSenha.Text;
   ExecutarAsync(
     procedure
     begin
@@ -292,9 +305,9 @@ procedure TTelaLogin.TentarDeNovoClick(Sender: TObject);
 var
   LLogin, LSenha: string;
 begin
-  // guarda o que foi digitado antes de remontar o cartão
-  LLogin := FUsuario.Text;
-  LSenha := FSenha.Text;
+  // o que foi digitado vem dos campos de texto próprios: os edits já foram liberados
+  LLogin := FLoginDigitado;
+  LSenha := FSenhaDigitada;
   Depois(
     procedure
     begin

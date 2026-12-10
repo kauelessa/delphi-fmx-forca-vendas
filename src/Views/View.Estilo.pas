@@ -42,9 +42,10 @@ type
   TFaixaIgual = class(TLayout)
   private
     FEspaco: Single;
+    FDistribuindo: Boolean;
   protected
+    procedure DoRealign; override;
     procedure Resize; override;
-    procedure DoAddObject(const AObject: TFmxObject); override;
   public
     constructor Create(AOwner: TComponent); override;
     property Espaco: Single read FEspaco write FEspaco;
@@ -132,26 +133,30 @@ begin
   FEspaco := 8;
 end;
 
-procedure TFaixaIgual.DoAddObject(const AObject: TFmxObject);
+procedure TFaixaIgual.Resize;
 begin
   inherited;
-  Resize;
+  // a largura final só chega depois dos filhos: sem isto a divisão ficava com a largura antiga
+  Realign;
 end;
 
-procedure TFaixaIgual.Resize;
+procedure TFaixaIgual.DoRealign;
 var
   I: Integer;
   W: Single;
 begin
-  inherited;
-  if ControlsCount = 0 then
+  // sem inherited: a divisão é toda daqui e vale mesmo com o Align que o filho tiver
+  // (NovoBotao põe Align = Top DEPOIS de adicionar o botão; com Resize isso desfazia a
+  // divisão sempre que a faixa era refeita com a mesma largura)
+  if FDistribuindo or (ControlsCount = 0) then
     Exit;
-  W := (Width - FEspaco * (ControlsCount - 1)) / ControlsCount;
-  for I := 0 to ControlsCount - 1 do
-  begin
-    Controls[I].Align := TAlignLayout.None;
-    Controls[I].Margins.Rect := TRectF.Empty;
-    Controls[I].SetBounds(I * (W + FEspaco), 0, W, Height);
+  FDistribuindo := True;
+  try
+    W := (Width - FEspaco * (ControlsCount - 1)) / ControlsCount;
+    for I := 0 to ControlsCount - 1 do
+      Controls[I].SetBounds(I * (W + FEspaco), 0, W, Height);
+  finally
+    FDistribuindo := False;
   end;
 end;
 

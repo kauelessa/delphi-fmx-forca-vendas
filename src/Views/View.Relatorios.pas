@@ -20,6 +20,7 @@ type
     FUltimoPdf: string;
     FEdDe, FEdAte: TDateEdit;
     procedure Remontar;
+    function NovaData(AParent: TFmxObject; AData: TDate): TDateEdit;
     procedure Opcao(AParent: TFmxObject; const ATexto: string; ATag: Integer; AMarcada: Boolean;
       AOnClick: TNotifyEvent);
     procedure TipoClick(Sender: TObject);
@@ -93,6 +94,19 @@ begin
   end;
 end;
 
+function TTelaRelatorios.NovaData(AParent: TFmxObject; AData: TDate): TDateEdit;
+begin
+  Result := TDateEdit.Create(AParent);
+  Result.Parent := AParent;
+  NoFim(Result);
+  Result.Align := TAlignLayout.Top;
+  Result.Height := 40;
+  Result.Margins.Rect := TRectF.Create(0, 2, 0, 6);
+  Result.Date := AData;
+  Result.OnChange := DataMudou;
+  CorDoCampo(Result);
+end;
+
 procedure TTelaRelatorios.Remontar;
 var
   T: TTipoRelatorio;
@@ -155,21 +169,11 @@ begin
     NovoBotao(LFaixa, '30 dias', PeriodoClick, TTipoBotao.Secundario).Tag := 29;
     NovoBotao(LFaixa, 'Este mês', PeriodoClick, TTipoBotao.Secundario).Tag := -1;
 
-    LFaixa := TFaixaIgual.Create(Self);
-    LFaixa.Parent := FCorpo;
-    NoFim(LFaixa);
-    LFaixa.Align := TAlignLayout.Top;
-    LFaixa.Height := 40;
-    FEdDe := TDateEdit.Create(LFaixa);
-    FEdDe.Parent := LFaixa;
-    FEdDe.Date := FDe;
-    FEdDe.OnChange := DataMudou;
-    CorDoCampo(FEdDe);
-    FEdAte := TDateEdit.Create(LFaixa);
-    FEdAte.Parent := LFaixa;
-    FEdAte.Date := FAte;
-    FEdAte.OnChange := DataMudou;
-    CorDoCampo(FEdAte);
+    // De e Até empilhados, em largura total: dois TDateEdit lado a lado não se dividiam bem
+    NovoLabel(FCorpo, 'De', 13, Paleta.TextoSecundario);
+    FEdDe := NovaData(FCorpo, FDe);
+    NovoLabel(FCorpo, 'Até', 13, Paleta.TextoSecundario);
+    FEdAte := NovaData(FCorpo, FAte);
   end;
 
   NovoLabel(FCorpo, 'Gerar com', 15, 0, True).Margins.Top := 10;

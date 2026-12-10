@@ -146,7 +146,6 @@ end;
 
 procedure TfrmLeitorCodigo.Ligar;
 begin
-  Log.d('FVLEITOR Ligar tentativa=%d ativa=%s', [FTentativa, BoolToStr(FCamera.Active, True)]);
   TInterlocked.Exchange(FQuadros, 0);
   try
     FCamera.Active := True;
@@ -162,7 +161,6 @@ end;
 procedure TfrmLeitorCodigo.VerificarTimer(Sender: TObject);
 begin
   FTmVerificar.Enabled := False;
-  Log.d('FVLEITOR Verificar tentativa=%d quadros=%d terminou=%s', [FTentativa, FQuadros, BoolToStr(FTerminou, True)]);
   if FTerminou or (TInterlocked.CompareExchange(FQuadros, 0, 0) > 0) then
     Exit;
   // câmera ligada que não entrega imagem (abertura preta ou congelada no último quadro):
@@ -191,7 +189,6 @@ end;
 procedure TfrmLeitorCodigo.PararTimer(Sender: TObject);
 begin
   FTmParar.Enabled := False;
-  Log.d('FVLEITOR Parar terminou=%s', [BoolToStr(FTerminou, True)]);
   // só desliga se ninguém reabriu o leitor nesse meio tempo
   if FTerminou then
     FCamera.Active := False;
@@ -234,8 +231,7 @@ begin
   // desligando a câmera e esperar um pelo outro travava a câmera por ~8 s
   if FTerminou then
     Exit;
-  if TInterlocked.Increment(FQuadros) mod 60 = 1 then
-    Log.d('FVLEITOR quadro %d', [FQuadros]);
+  TInterlocked.Increment(FQuadros);
   TThread.Synchronize(nil,
     procedure
     begin
@@ -287,7 +283,6 @@ var
 begin
   if FTerminou then
     Exit;
-  Log.d('FVLEITOR Terminar codigo=%s', [ACodigo]);
   FTerminou := True;
   LCallback := FCallback;
   FCallback := nil;

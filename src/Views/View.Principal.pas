@@ -42,8 +42,10 @@ type
     function CriarTela(AArea: TArea): TTela;
     procedure Reajustar(ATela: TTela);
     procedure AtualizarSituacao;
+    {$IFDEF ANDROID}
     procedure GavetaAbrindo(Sender: TObject);
     procedure GavetaFechou(Sender: TObject);
+    {$ENDIF}
   public
     /// Depois do login: monta o menu e abre o Início (online → já sincroniza).
     procedure Entrou(AOnline: Boolean);
@@ -214,6 +216,7 @@ begin
   FMenu.TargetControl := FArea;
 end;
 
+{$IFDEF ANDROID}
 procedure TfrmPrincipal.GavetaAbrindo(Sender: TObject);
 begin
   if FTelas[TArea.Mapa] <> nil then
@@ -225,6 +228,7 @@ begin
   if FTelas[TArea.Mapa] <> nil then
     TTelaMapa(FTelas[TArea.Mapa]).Encobrir(False);
 end;
+{$ENDIF}
 
 procedure TfrmPrincipal.AtualizarSituacao;
 begin
